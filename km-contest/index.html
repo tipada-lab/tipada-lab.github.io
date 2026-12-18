@@ -586,7 +586,7 @@ renderAll();
 const use=n=>{try{return window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch{return Promise.resolve(null)}};
 (async()=>{const t=setTimeout(()=>{if(!loaded)note('ยังเชื่อมต่อข้อมูลไม่ได้ ข้อมูลที่เห็นอาจยังไม่เป็นปัจจุบัน',true)},10000);
  [db,U]=await Promise.all([use('db'),use('user')]);
- if(!db){clearTimeout(t);loaded=true;note('ลงชื่อเข้าใช้ Claude เพื่อดูรายการผลงานและผลการตัดสิน',true);renderAll();return}
+ if(!db){clearTimeout(t);loaded=true;try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object')C={...DEF,...j}}}catch{}note('หน้านี้เป็นสำเนา ดูรายการผลงานและผลการตัดสินได้ที่เว็บหลักบน claude.ai',true);renderAll();return}
  if(U){try{admin=!!(await U.isOwner())}catch{}}
  const err=e=>{clearTimeout(t);loaded=true;note('โหลดข้อมูลบางส่วนไม่สำเร็จ ('+(e?.code||'error')+')',true);renderAll()};
  db.doc('config/main').onSnapshot(s=>{C=s.exists?{...DEF,...s.data()}:{...DEF};if(!s.metadata.fromCache&&!loaded){loaded=true;clearTimeout(t);note('')}renderAll()},err);

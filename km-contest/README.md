@@ -19,6 +19,10 @@
 
 ตัวจริงที่ใช้งานอยู่คือ artifact บน claude.ai ส่วน repository นี้เป็นสำเนาของโค้ดและข้อมูล
 
+## ลิงก์ฟอร์มบน GitHub Pages
+
+บน GitHub Pages เว็บอ่านลิงก์ฟอร์มและวันที่จาก `config.json` (เพราะไม่มีฐานข้อมูลของ claude.ai) ถ้าเปลี่ยนลิงก์ในหน้าผู้ดูแลบน claude.ai ให้แก้ `config.json` ให้ตรงกันด้วย
+
 ## เปิดบน GitHub Pages
 
 Settings → Pages → Source: Deploy from a branch → เลือก branch `main` โฟลเดอร์ `/ (root)` → Save แล้วเปิดที่ https://tipada-lab.github.io/km-contest/
