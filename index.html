@@ -1,21 +1,325 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tipada's Digital Lab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tipada's Digital Lab</title>
+<meta name="description" content="พื้นที่ต้นแบบสำหรับบริหารจัดการองค์ความรู้และนวัตกรรมองค์กร">
+<meta name="theme-color" content="#065BAA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@100;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10344e;--navy2:#174b69;--blue:#0879ad;--sky:#eaf5fb;--orange:#e88b39;--ink:#19384c;--muted:#627889;--line:#dce7ed;--bg:#f3f7fa;--white:#fff;--radius:14px;--shadow:0 4px 18px #17354b09}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;font-size:14px;line-height:1.6}button,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:3px}button{border:0}h1,h2,h3,p{margin:0}a{color:inherit}.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;background:var(--navy);color:#eef7fc;padding:24px 16px;display:flex;flex-direction:column;gap:20px;overflow-y:auto}.brand{display:flex;align-items:center;gap:11px;padding:0 7px 21px;border-bottom:1px solid #ffffff20}.brand-mark{width:46px;height:46px;background:#e9f5fd;color:var(--navy);font-weight:750;font-size:19px;letter-spacing:-2px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}.brand strong{font-size:16px;line-height:1.3;display:block}.brand small{color:#a9c8da;font-size:11px;display:block;margin-top:4px}.nav{display:flex;flex-direction:column;gap:5px}.nav-label{font-size:11px;letter-spacing:.5px;color:#9fbed1;padding:4px 10px}.nav-item{width:100%;text-align:left;display:flex;align-items:center;gap:11px;color:#d9eaf4;background:transparent;border-radius:8px;padding:12px 9px;line-height:1.4;position:relative;min-height:49px}.nav-item:hover{background:#ffffff0c}.nav-item[aria-current=page]{background:#285b77;color:#fff}.nav-item[aria-current=page]:before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:3px;background:var(--orange);border-radius:0 3px 3px 0}.nav-icon{font-size:19px;line-height:1;width:22px;text-align:center;flex-shrink:0}.nav-item strong{font-size:13px;font-weight:600;display:block}.nav-item small{font-size:10.5px;color:#9fbed1;display:block;margin-top:3px}.home-link{margin-bottom:10px}.side-foot{margin-top:auto;border-top:1px solid #ffffff20;padding:15px 7px 0;font-size:12px;color:#c5dae9}.side-foot span{display:block;color:#9fbed1;font-size:11px}.mobile-toggle{display:none}.main{min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 30px;background:#fff;border-bottom:1px solid var(--line);min-height:62px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:600}.prototype{font-size:11px;border:1px solid var(--line);background:#f6fafc;color:var(--muted);padding:4px 9px;border-radius:20px;white-space:nowrap}.content{max-width:1440px;margin:auto;padding:30px 30px 36px;display:flex;flex-direction:column;gap:22px}.hero{border-radius:var(--radius);padding:30px;background:linear-gradient(110deg,#123b57,#1c6688);color:#fff;position:relative;overflow:hidden}.hero:after{content:'';width:220px;height:220px;border:30px solid #ffffff0e;border-radius:50%;position:absolute;right:-60px;top:-60px;pointer-events:none}.hero h1{font-size:clamp(25px,3.2vw,36px);letter-spacing:-.7px;line-height:1.25;position:relative;z-index:1}.hero p{color:#d5e9f3;margin-top:9px;max-width:650px;position:relative;z-index:1}.hero .eyebrow{color:#c4e2f2;font-size:11px;font-weight:650;letter-spacing:.9px;margin-bottom:8px}.hero-strip{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid #ffffff25;position:relative;z-index:1}.hero-strip div{display:flex;align-items:baseline;gap:7px;font-size:12px;color:#dfedf5}.hero-strip b{font-size:23px;color:#fff;line-height:1.2}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.heading h1{font-size:clamp(22px,3vw,30px);line-height:1.35;letter-spacing:-.4px}.heading p,.section-title p{font-size:12px;color:var(--muted);margin-top:4px}.eyebrow{font-size:11px;color:var(--blue);font-weight:650;letter-spacing:.4px;margin-bottom:5px}.section-title h2{font-size:19px;line-height:1.4}.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.module-card{padding:20px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:190px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--ink);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}.module-card:hover{border-color:#76b8d4;transform:translateY(-2px)}.module-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:10px;background:var(--sky);color:var(--blue);font-size:23px;line-height:1}.module-card h3{font-size:16px;line-height:1.4}.module-card p{font-size:12px;color:var(--muted);line-height:1.65}.module-card .link{font-size:12px;font-weight:650;color:var(--blue);margin-top:auto;padding-top:5px}.module-card:nth-child(3) .module-icon,.module-card:nth-child(6) .module-icon{background:#fff3e7;color:#bd661f}.footnote{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:13px}.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}.label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.tabs{display:flex;gap:4px;flex-wrap:wrap;border:1px solid var(--line);background:#fff;padding:4px;border-radius:9px}.tabs button{background:transparent;color:var(--muted);padding:9px 12px;border-radius:6px;min-height:38px}.tabs button[aria-pressed=true]{color:var(--blue);background:var(--sky);font-weight:650}select{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 11px;border-radius:8px;max-width:100%}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat{background:#fff;border:1px solid var(--line);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow)}.stat small{font-size:12px;color:var(--muted);display:block;line-height:1.4}.stat b{font-size:28px;display:block;margin:7px 0 2px;line-height:1.25}.panel{border:1px solid var(--line);background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-width:0}.panel-head{padding:17px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:9px;flex-wrap:wrap}.panel-head h2{font-size:16px}.panel-head p{font-size:12px;color:var(--muted);margin-top:3px}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:460px;font-size:13px}th{font-weight:650;background:#f2f7fa;color:#476578;text-align:left;font-size:12px;border-top:1px solid var(--line);padding:12px 16px;white-space:nowrap}td{padding:11px 16px;border-top:1px solid var(--line)}td:not(:first-child),th:not(:first-child){text-align:center}.empty{color:#8a9ba5}.note{padding:11px 16px;color:var(--muted);border-top:1px solid var(--line);font-size:11px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 18px 18px}.field{border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--muted);font-size:12px}.field b{display:block;color:var(--ink);font-size:13px;margin-top:5px;font-weight:550}.media-grid,.survey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.media-card,.survey-card{border:1px solid var(--line);background:#fff;border-radius:var(--radius);overflow:hidden}.media-thumb{min-height:145px;display:grid;place-items:center;background:#dcecf5;font-size:40px;color:var(--blue);position:relative}.media-thumb.video{background:#e6eff5}.media-body,.survey-card{padding:17px}.media-body h3,.survey-card h3{font-size:15px}.media-body p,.survey-card p{color:var(--muted);font-size:12px;margin-top:6px}.type{position:absolute;left:12px;top:10px;background:#fff;color:var(--ink);font-size:11px;padding:4px 7px;border-radius:5px}.status{display:inline-block;background:var(--sky);color:var(--blue);font-size:11px;padding:4px 8px;border-radius:5px}.survey-card{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.survey-card .status{margin-top:auto}.warn{background:#fff8ed;color:#795822;padding:12px 14px;border-radius:8px;font-size:12px;border:1px solid #f4e0bc}.sidebar-menu{display:block}
+@media(min-width:1250px){.modules{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.app{grid-template-columns:235px minmax(0,1fr)}.sidebar{padding:20px 12px}.topbar{padding:15px 20px}.content{padding:24px 20px}.module-card{padding:16px}.hero{padding:24px}.stat{padding:12px}}
+@media(max-width:740px){.app{display:block}.sidebar{height:auto;position:relative;padding:12px 14px;gap:9px;overflow:visible}.brand{border:0;padding:1px 0 6px}.brand-mark{width:37px;height:37px;font-size:16px}.mobile-toggle{display:flex;align-items:center;justify-content:space-between;background:#285b77;color:#fff;padding:10px 12px;border-radius:7px;min-height:42px;text-align:left}.sidebar-menu{display:none}.sidebar-menu.open{display:block}.nav-label,.side-foot{display:none}.nav-item{min-height:44px}.home-link{margin:0}.topbar{padding:12px 14px}.content{padding:18px 14px 24px;gap:17px}.hero{padding:22px 17px}.hero-strip{gap:15px;margin-top:18px;padding-top:13px}.hero-strip div{font-size:11px;gap:5px}.hero-strip b{font-size:19px}.modules{gap:10px}.module-card{padding:15px;min-height:180px}.module-card h3{font-size:14.5px}.module-card p{font-size:11.5px}.stats{gap:8px}.stat b{font-size:23px}.stat small{font-size:10.5px}.stat{padding:10px}.tabs button{padding:8px 9px}.heading h1{font-size:23px}.fields{gap:8px;padding:0 13px 13px}.media-grid,.survey-grid{grid-template-columns:1fr}.panel-head{padding:14px}.sidebar .nav-item small{font-size:11px}}
+@media(max-width:350px){.modules{grid-template-columns:1fr}.module-card{min-height:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:1fr}.topbar .prototype{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.module-card{transition:none}}
+/* MWA corporate identity — Brand Manual pp. 11–17
+   The official three-color wave is reproduced from the supplied manual.
+   Typography is adjusted for comfortable on-screen reading. */
+:root {
+  --mwa-deep: #065BAA;
+  --mwa-vivid: #00C2F3;
+  --mwa-clear: #ABE1FA;
+  --navy: var(--mwa-deep);
+  --navy2: #034882;
+  --blue: var(--mwa-deep);
+  --sky: #E8F7FE;
+  --ink: #172F43;
+  --muted: #456175;
+  --line: #D5E7F3;
+  --bg: #F3F9FD;
+  --white: #fff;
+  --shadow: 0 4px 18px rgba(6,91,170,.055);
+}
+body{font-family:'IBM Plex Sans Thai',Tahoma,system-ui,sans-serif;font-weight:400;font-size:15px;line-height:1.65}
+button,select{font-family:inherit}
+h1,h2,h3,strong,b{font-weight:700}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--mwa-deep);outline-offset:3px}
+.sidebar{color:white;background:var(--mwa-deep);border-right:1px solid #034882}
+.sidebar button:focus-visible{outline-color:#fff}
+.brand{border-color:#ffffff42;gap:12px}
+.brand-mark{background:var(--mwa-vivid);color:#06334E;font-weight:700;border-radius:10px;letter-spacing:-1px}
+.brand strong{font-size:16px;font-weight:700}
+.brand small,.nav-label,.nav-item small,.side-foot span{color:#E1F4FE}
+.nav-label{font-weight:700;text-transform:none;letter-spacing:0;padding:6px 10px}
+.nav-item{color:#fff;padding:12px 11px}
+.nav-item strong{font-size:13px;font-weight:700}
+.nav-item:hover{background:#ffffff1e}
+.nav-item[aria-current=page]{background:var(--mwa-clear);color:var(--mwa-deep)}
+.nav-item[aria-current=page] small{color:#184B76}
+.nav-item[aria-current=page]:before{background:var(--mwa-vivid);width:5px}
+.side-foot{color:white;border-color:#ffffff42}
+.mobile-toggle{background:#034882;color:white}
+.main{display:flex;flex-direction:column;background:var(--bg)}
+.topbar{background:white;border-top:4px solid var(--mwa-vivid);min-height:66px}
+.crumb b{color:var(--mwa-deep);font-weight:700}
+.prototype{background:#E8F7FE;color:var(--mwa-deep);border-color:#C8E9FA}
+.content{width:100%;flex:1;gap:24px}
+.hero{padding:34px 34px 27px;background:var(--mwa-clear);color:var(--mwa-deep);border-left:7px solid var(--mwa-vivid);box-shadow:var(--shadow)}
+.hero:after{display:none}
+.hero h1{font-size:clamp(27px,3.4vw,42px);letter-spacing:-.6px;color:var(--mwa-deep)}
+.hero .eyebrow{font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--mwa-deep)}
+.hero p{color:#173D62;font-size:15px}
+.hero-strip{border-color:#065baa38;gap:30px;margin-top:22px}
+.hero-strip div{color:#173D62;font-size:13px}
+.hero-strip b{font-size:27px;color:var(--mwa-deep)}
+.heading h1,.section-title h2,.panel-head h2,.module-card h3,.media-body h3,.survey-card h3{color:var(--mwa-deep)}
+.heading p,.section-title p,.panel-head p,.module-card p{font-size:13px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1px}
+.module-card{border:1px solid var(--line);border-top:3px solid var(--mwa-vivid);padding:20px;gap:11px;min-height:205px}
+.module-card:hover{border-color:var(--mwa-deep);box-shadow:0 8px 24px #065baa18}
+.module-icon,.module-card:nth-child(3) .module-icon,.module-card:nth-child(6) .module-icon{background:var(--mwa-clear);color:var(--mwa-deep);border-radius:9px;width:48px;height:48px}
+.module-card h3{font-size:16px;font-weight:700}
+.module-card .link{font-size:13px;font-weight:700;color:var(--mwa-deep)}
+.tabs{border-color:#BDDDEF}
+.tabs button[aria-pressed=true]{background:var(--mwa-deep);color:#fff;font-weight:700}
+select{border-color:#BDDDEF}
+.stat{border-top:4px solid var(--mwa-vivid)}
+.stat b{color:var(--mwa-deep)}
+.panel-head{border-left:4px solid var(--mwa-vivid)}
+th{background:#E8F7FE;color:var(--mwa-deep);font-weight:700}
+tbody tr:nth-child(even){background:#F8FCFE}
+.empty{color:#637E91}
+.field{background:#FBFDFF}
+.field b{font-weight:700;color:var(--mwa-deep)}
+.media-card,.survey-card{box-shadow:var(--shadow)}
+.media-thumb{background:var(--mwa-clear);color:var(--mwa-deep)}
+.media-thumb.video{background:#E5F6FE;color:var(--mwa-deep)}
+.status{background:#E8F7FE;color:var(--mwa-deep);font-size:12px;border:1px solid #C8E9FA}
+.warn{background:#E8F7FE;color:#173D62;border-color:#C8E9FA}
+.mwa-wave{display:block;background:#fff;line-height:0;margin-top:auto}
+.mwa-wave img{display:block;width:100%;height:auto}
+@media(max-width:1000px){.hero{padding:26px 24px}.module-card{padding:17px}.content{gap:20px}}
+@media(max-width:740px){
+  .sidebar{border-right:0}
+  .hero{padding:23px 17px;border-left-width:5px}
+  .hero p{font-size:14px}
+  .hero-strip{gap:16px}
+  .hero-strip b{font-size:23px}
+  .hero-strip div{font-size:12px}
+  .content{gap:17px}
+  .module-card{padding:15px;min-height:190px}
+  .module-card h3{font-size:15px}
+  .module-card p{font-size:12px}
+}
+@media(max-width:480px){
+  .modules{grid-template-columns:1fr}
+  .module-card{min-height:0}
+  .module-card h3{font-size:16px}
+  .module-card p{font-size:13px}
+  .hero h1{font-size:28px}
+  .tabs button{font-size:13px}
+  .topbar{padding:11px 14px;gap:6px}
+  .crumb{font-size:11px}
+}
+/* Action Plan reporting module */
+.ap-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--mwa-clear);border-left:5px solid var(--mwa-vivid);border-radius:var(--radius);padding:17px 20px;color:var(--mwa-deep)}
+.ap-intro strong{font-size:17px}.ap-intro p{color:#173D62;font-size:13px}
+.ap-intro .ap-source{color:#173D62;font-size:12px}
+.ap-toolbar{align-items:flex-end}.ap-toolbar label{min-width:0;max-width:100%}.ap-toolbar select{max-width:380px;width:100%;text-overflow:ellipsis}
+.ap-year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ap-year-card{background:white;text-align:left;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--mwa-vivid);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.ap-year-card:hover{border-color:var(--mwa-deep);background:#FBFDFF}
+.ap-year-card>strong{font-size:36px;color:var(--mwa-deep);line-height:1.15}
+.ap-year-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;font-size:12px}
+.ap-year-detail{font-size:13px;font-weight:700;line-height:1.5;min-height:39px}
+.ap-year-card small{font-size:12px;color:var(--muted)}
+.ap-progress{height:8px;border-radius:8px;background:#D9ECF7;overflow:hidden}.ap-progress span{height:100%;display:block;background:var(--mwa-deep)}
+.ap-no-progress{font-size:12px;color:var(--muted);padding:4px 0}
+.ap-notice{background:#EAF7FF;border:1px solid #BDDDEF;border-left:4px solid var(--mwa-deep);padding:15px 18px;border-radius:10px;color:#173D62}
+.ap-notice strong{color:var(--mwa-deep)}.ap-notice p{font-size:13px;margin-top:4px}
+.ap-badge{display:inline-block;border-radius:5px;padding:4px 7px;font-size:11px;font-weight:700;line-height:1.4;white-space:normal}
+.ap-badge.pass{background:#E4F7EB;color:#17613B}.ap-badge.miss{background:#FCE9E8;color:#963331}.ap-badge.check,.ap-badge.pending{background:#FFF4DB;color:#81571B}.ap-badge.na{background:#F1F4F7;color:#536977}
+.ap-group-title{display:flex;align-items:center;gap:12px;color:var(--mwa-deep);margin-top:9px}.ap-group-title b{background:var(--mwa-deep);color:white;padding:4px 11px;border-radius:5px;font-size:14px;align-self:flex-start}.ap-group-title h2{font-size:20px;line-height:1.4}
+.ap-panel th{white-space:normal;text-align:left!important;vertical-align:middle;line-height:1.35}
+.ap-panel td{vertical-align:top;text-align:left!important;line-height:1.55;white-space:normal}
+.ap-panel table{min-width:740px}
+.ap-panel .ap-first{min-width:250px;width:34%;font-size:13px;font-weight:600}
+.ap-strategic .ap-first{min-width:160px;width:22%}
+.ap-pair{display:flex;flex-direction:column;gap:4px;min-width:95px}
+.ap-pair strong{font-size:15px;color:var(--mwa-deep);line-height:1.45}
+.ap-pair small,.ap-source,.ap-inline-note{display:block;font-size:11px;color:var(--muted);font-weight:400;line-height:1.5}
+.ap-pair .ap-badge{align-self:flex-start;font-size:10.5px}
+.ap-type{display:inline-block;margin-bottom:5px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px}
+.ap-type.lag{color:#fff;background:var(--mwa-deep)}.ap-type.lead{color:var(--mwa-deep);background:var(--mwa-clear)}
+.ap-inline-note{margin-top:5px;color:#5A6070}
+.ap-explain,.ap-source-body{font-size:13px;color:var(--muted)}
+.ap-source-body{padding:0 18px 18px;display:flex;flex-direction:column;gap:9px}
+.ap-source-body strong{color:var(--mwa-deep)}
+.ap-stats .stat b{font-size:clamp(23px,3.2vw,34px)}
+@media(max-width:840px){.ap-year-grid{gap:9px}.ap-year-card{padding:12px}.ap-year-card>strong{font-size:28px}.ap-year-detail{min-height:0}.ap-toolbar select{max-width:100%;width:100%}}
+@media(max-width:560px){.ap-year-grid{grid-template-columns:1fr}.ap-year-card{display:grid;grid-template-columns:1fr;gap:6px}.ap-year-top{justify-content:flex-start;gap:10px}.ap-intro{padding:13px}.ap-group-title h2{font-size:17px}.ap-panel table{min-width:680px}.ap-panel td,.ap-panel th{padding:10px 12px}.ap-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-stats .stat:last-child{grid-column:span 2}.ap-notice{padding:13px}.ap-intro strong{font-size:15px}}
+</style>
 </head>
-<body style="background:#f0f6fc; font-family:Arial; text-align:center; padding:30px;">
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="brand-mark" aria-hidden="true">TD</div><div><strong>Tipada's Digital Lab</strong><small>Personal Digital Workspace</small></div></div>
+<button id="toggle-menu" class="mobile-toggle" type="button" aria-expanded="false" aria-controls="sidebar-menu">☰ เมนูหลัก <span>⌄</span></button>
+<nav id="sidebar-menu" class="sidebar-menu" aria-label="เมนูเว็บไซต์"><div class="nav" id="nav"></div></nav>
+<div class="side-foot">Tipada's Digital Lab<span>พื้นที่ต้นแบบสำหรับการเรียนรู้และพัฒนา</span></div>
+</aside>
+<div class="main">
+<header class="topbar"><div class="crumb">Tipada's Digital Lab / <b id="breadcrumb">หน้าหลัก</b></div><span class="prototype">ต้นแบบส่วนตัว</span></header>
+<main id="content" class="content" aria-live="polite"></main>
+<footer class="mwa-wave" aria-hidden="true"><img alt="" width="1447" height="162" src="data:image/png;base64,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"></footer>
+</div>
+</div>
+<script>
+(function(){'use strict';
+const modules=[
+{id:'action-plan',name:'แผนปฏิบัติการด้าน KM',en:'Action Plan',icon:'▤',desc:'แผนงาน ตัวชี้วัด เป้าหมาย และผลการดำเนินงาน ปีงบประมาณ 2568–2570'},
+{id:'activities',name:'กิจกรรมและเป้าหมาย KM & Innovation',en:'Activities & Targets',icon:'◎',desc:'ติดตามผลเทียบเป้าหมาย และเปรียบเทียบผลการดำเนินงาน 9 สายงาน'},
+{id:'contest',name:'โครงการประกวดเพื่อสร้างองค์กรแห่งการเรียนรู้',en:'Learning Organization',icon:'★',desc:'สรุปผู้เข้าร่วม ผลงานส่งประกวด และผลการประกวด แยก 9 สายงาน'},
+{id:'media',name:'สื่อประชาสัมพันธ์ด้านการจัดการความรู้',en:'KM Media Library',icon:'▧',desc:'คลังสื่อ Infographic และ Video สำหรับสื่อสารองค์ความรู้'},
+{id:'training',name:'หลักสูตรการจัดอบรม',en:'KM Learning',icon:'▣',desc:'รวบรวมหลักสูตร แผนอบรม ผู้เข้าร่วมอบรม และผลการจัดอบรม'},
+{id:'survey',name:'แบบสำรวจด้านการจัดการความรู้และนวัตกรรมองค์กร',en:'KM & Innovation Survey',icon:'☑',desc:'รวบรวมแบบสำรวจ ผลการประเมิน ความคิดเห็น และข้อเสนอแนะเพื่อการพัฒนา'}];
+const units=['ผู้ว่าการ','บริหาร','การเงิน','บริการด้านตะวันออก','บริการด้านตะวันตก','วิศวกรรม','ผลิตน้ำ','แผนและพัฒนา','เทคโนโลยีดิจิทัล'];
+const surveyTypes=[['awareness','การรับรู้ด้าน KM & Innovation','การรับรู้และความเข้าใจของผู้ปฏิบัติงาน'],['demand','ความต้องการสารสนเทศด้าน KM','ความต้องการข้อมูลและองค์ความรู้'],['roles','ความคิดเห็นต่อบทบาท KM','KM Mentor / Ambassador / Facilitator / KM Center'],['activities','ความคิดเห็นต่อกิจกรรม KM & Innovation','ข้อเสนอแนะต่อกิจกรรมและการพัฒนาการดำเนินงาน']];
+const content=document.getElementById('content'),nav=document.getElementById('nav'),breadcrumb=document.getElementById('breadcrumb'),toggle=document.getElementById('toggle-menu'),menu=document.getElementById('sidebar-menu');
+const dash='<span class="empty">—</span>';let page='home',year='compare',unit='all',media='all',survey='all';
+function active(id){return page===id?' aria-current="page"':''}
+function renderNav(){nav.innerHTML=`<button class="nav-item home-link" type="button" data-page="home"${active('home')}><span class="nav-icon" aria-hidden="true">⌂</span><span><strong>หน้าหลัก</strong><small>Overview</small></span></button><div class="nav-label">โมดูลการดำเนินงาน</div>${modules.map(m=>`<button class="nav-item" type="button" data-page="${m.id}"${active(m.id)}><span class="nav-icon" aria-hidden="true">${m.icon}</span><span><strong>${m.name}</strong><small>${m.en}</small></span></button>`).join('')}`}
+function go(id){if(id!=='home'&&!modules.some(m=>m.id===id))id='home';page=id;year='compare';unit='all';media='all';survey='all';actionProject='all';menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');renderNav();render();if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'auto'})}
+function buttonSet(attr,items,value){return `<div class="tabs" role="group" aria-label="ตัวกรอง">${items.map(([v,t])=>`<button type="button" data-${attr}="${v}" aria-pressed="${value===v}">${t}</button>`).join('')}</div>`}
+function yearFilter(){return `<div><span class="label">ปีงบประมาณ</span>${buttonSet('year',[['compare','เปรียบเทียบ 3 ปี'],['2568','2568'],['2569','2569'],['2570','2570']],year)}</div>`}
+function unitFilter(){return `<label><span class="label">เลือกสายงาน</span><select id="unit-filter"><option value="all"${unit==='all'?' selected':''}>ทุกสายงาน (9)</option>${units.map((u,i)=>`<option value="${i}"${unit===String(i)?' selected':''}>${u}</option>`).join('')}</select></label>`}
+function stats(labels){return `<div class="stats">${labels.map(([l,s])=>`<div class="stat"><small>${l}</small><b>—</b><small>${s}</small></div>`).join('')}</div>`}
+function tab(title,desc,headers,rows){return `<section class="panel"><div class="panel-head"><div><h2>${title}</h2><p>${desc}</p></div></div><div class="table-scroll"><table><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="note">— ยังไม่ได้เพิ่มข้อมูลจริง</div></section>`}
+function detail(title,fields){return `<section class="panel"><div class="panel-head"><div><h2>${title}</h2><p>โครงสร้างข้อมูลสำหรับเพิ่มเติมภายหลัง</p></div></div><div class="fields">${fields.map(f=>`<div class="field">${f}<b>—</b></div>`).join('')}</div></section>`}
+function yearText(){return year==='compare'?'ปีงบประมาณ 2568–2570':'ปีงบประมาณ '+year}
+// Action Plan: transcribed aggregate results from supplied reports (not personal or operational records).
+// Rows: [name, type, [target, actual, page, explicitStatus], ...].
+// 2570 targets come only from FY2569 report, not confirmation of latest approved plan.
+const projectDefs=[
+ ['KMO1-T1-P1','ส่งเสริมบุคลากรให้มีการถ่ายทอดและเผยแพร่องค์ความรู้','KMO1'],
+ ['KMO1-T2-P1','พัฒนายกระดับทีมงานจัดการความรู้เพื่อขยายผลด้านการจัดการความรู้','KMO1'],
+ ['KMO1-T3-P1','พัฒนากระบวนการและทบทวนแผนด้านการจัดการความรู้เพื่อบูรณาการกับกระบวนการที่สำคัญ','KMO1'],
+ ['KMO2-T1-P1','เชื่อมโยงการจัดการความรู้สู่การเพิ่มผลผลิต (KM for Productivity)','KMO2'],
+ ['KMO2-T1-P2','ส่งเสริมองค์ความรู้ที่สนับสนุนธุรกิจที่เกี่ยวเนื่อง','KMO2'],
+ ['KMO2-T1-P3','การแลกเปลี่ยนองค์ความรู้กับผู้มีส่วนได้ส่วนเสีย','KMO2'],
+ ['KMO2-T1-P4','ส่งเสริมองค์กรอัจฉริยะเพื่อสร้างคุณค่าด้วยการจัดการความรู้','KMO2']
+];
+const plans=[
+ ['KMO1-T1-P1','L','บทเรียน Best Practice + Lessons Learned ที่จัดทำและเผยแพร่ (สะสม)', ['24 เรื่อง','53 เรื่อง',12],['32 เรื่อง','70 เรื่อง',9],'40 เรื่อง','ปี 2568 ใช้ตาราง KPI รายโครงการหน้า 12 (53 เรื่อง); ตารางสรุประดับกลยุทธ์หน้า 5 ระบุ 35 เรื่อง จึงควรสอบทานความแตกต่างก่อนใช้อ้างอิงทางการ'],
+ ['KMO1-T1-P1','N','ร้อยละจำนวนองค์ความรู้ใหม่ในระดับฝ่าย (สะสม)',['60%','100%',12],null,null],
+ ['KMO1-T1-P1','N','ร้อยละองค์ความรู้ใหม่ที่เพิ่มขึ้นในทุกกระบวนการสำคัญ (สะสม)',['70%','100%',12],null,null],
+ ['KMO1-T1-P1','N','จำนวนฝ่ายที่มีองค์ความรู้ BP/LL',null,['13 ฝ่าย','13 ฝ่าย',9],'26 ฝ่าย'],
+ ['KMO1-T2-P1','L','ผลการประเมินทีมงานจัดการความรู้',['4.34 คะแนน','4.37 คะแนน',16],['ระดับมากที่สุด (4.21–5.00)','มากที่สุด (4.82)',13],'ระดับมากที่สุด (4.21–5.00)','เกณฑ์ประเมินต่างกัน; ปี 2568 ใช้ผลในตาราง (4.37) ส่วนคำอธิบายระบุ 4.38'],
+ ['KMO1-T2-P1','N','จำนวนครั้งจัดกิจกรรม KM โดยทีมงานจัดการความรู้',['7 ครั้ง','63 ครั้ง',16],['9 ครั้ง','9 ครั้ง',13],'11 ครั้ง','ปี 2569 ระบุสะสมและขอบเขตการนับอาจต่างกัน ไม่ควรสรุปว่าลดลงโดยตรง'],
+ ['KMO1-T2-P1','N','ทีมงาน KM ดำเนินการถอดบทเรียนภายในสายงาน',null,['≥ 1 เรื่อง/สายงาน','1 เรื่อง/สายงาน',13],'≥ 1 เรื่อง/สายงาน'],
+ ['KMO1-T3-P1','L','ผลการประเมินด้านกระบวนการจัดการความรู้',['3.89 คะแนน','4.37 คะแนน',20],['ระดับมากที่สุด (4.21–5.00)','มากที่สุด (4.43)',19],'ระดับมากที่สุด (4.21–5.00)','เกณฑ์ประเมินปี 2569 เปลี่ยนเป็นระดับ; คะแนนฐาน 2568 ในรายงาน 2569 ระบุ 4.38'],
+ ['KMO1-T3-P1','N','ร้อยละความสำเร็จของแผนงานโครงการ',['100%','100%',20],['100%','100%',19],'100%'],
+ ['KMO2-T1-P1','L','โครงการวิจัยและพัฒนากระบวนงานที่เกิดจาก KM (สะสม)',['30 โครงการ','35 โครงการ',23],null,null],
+ ['KMO2-T1-P1','L','นวัตกรรมที่เกิดจาก KM (สะสม)',['24 ผลงาน','50 ผลงาน',23],null,null],
+ ['KMO2-T1-P1','N','กระบวนการปฏิบัติงานที่ปรับปรุงโดยใช้ความรู้เป็นฐาน (ร้อยละสะสม)',['60%','100%',23],null,null],
+ ['KMO2-T1-P1','L','ร้อยละองค์ความรู้ใหม่ที่เกิดจากงานวิจัย',null,['100%','100%',21],'100%'],
+ ['KMO2-T1-P1','L','พัฒนากระบวนงานและนวัตกรรมที่เกิดจาก KM (สะสม)',null,['32 ผลงาน','84 ผลงาน',21],'40 ผลงาน'],
+ ['KMO2-T1-P1','N','หน่วยงานระดับฝ่ายปรับปรุงประสิทธิภาพอย่างน้อย 1 กระบวนการ',null,['100%','100%',21],'100%'],
+ ['KMO2-T1-P2','L','องค์ความรู้ที่สนับสนุนธุรกิจที่เกี่ยวเนื่อง (สะสม)',['18 เรื่อง','18 เรื่อง',41],['24 เรื่อง','24 เรื่อง',26],'30 เรื่อง'],
+ ['KMO2-T1-P2','N','องค์ความรู้เกี่ยวข้องกับธุรกิจที่เกี่ยวเนื่อง (สะสม)',['24 เรื่อง','29 เรื่อง',41],['30 เรื่อง','50 เรื่อง',26],'36 เรื่อง'],
+ ['KMO2-T1-P3','L','องค์ความรู้ที่มีการแลกเปลี่ยนกับผู้มีส่วนได้ส่วนเสีย',['≥ 1 เรื่อง','1 เรื่อง',45],['≥ 1 เรื่อง','3 เรื่อง',32],'≥ 1 เรื่อง'],
+ ['KMO2-T1-P3','L','โครงการ/นวัตกรรมจากองค์ความรู้ที่แลกเปลี่ยนกับผู้มีส่วนได้ส่วนเสีย',null,['≥ 1 โครงการ/นวัตกรรม','1 โครงการ/นวัตกรรม',32],'≥ 1 โครงการ/นวัตกรรม'],
+ ['KMO2-T1-P3','N','กิจกรรมแลกเปลี่ยนองค์ความรู้หรือ Good Practices กับผู้มีส่วนได้ส่วนเสีย',['8 ครั้ง','27 ครั้ง',45],['8 ครั้ง','9 ครั้ง',32],'8 ครั้ง'],
+ ['KMO2-T1-P4','L','บทเรียนองค์ความรู้ในกรณีคุณภาพน้ำดิบไม่ได้มาตรฐาน',['3 เรื่อง','4 เรื่อง',48],['3 เรื่อง','3 เรื่อง',38],'3 เรื่อง'],
+ ['KMO2-T1-P4','L','องค์ความรู้ที่ได้จากระบบงานรูปแบบดิจิทัล',['≥ 1 ระบบ','1 ระบบ',48],['≥ 1 ระบบ','1 ระบบ',38],'≥ 1 ระบบ'],
+ ['KMO2-T1-P4','N','ร้อยละความสำเร็จตามแผนงานที่กำหนด',['100%','100%',48],['100%','100%',38],'100%']
+];
+const extra68=[
+ ['SO2-T2-R1','ส่งเสริมการใช้ระบบสารสนเทศเพื่อการจัดการฐานความรู้องค์กร',[
+  ['L','ความพึงพอใจการใช้งานระบบสารสนเทศ','3.96 คะแนน','4.41 คะแนน',49,'pass'],
+  ['N','ร้อยละความสำเร็จของแผนงานโครงการ','100%','100%',49,'pass']]],
+ ['SO2-T2-R2','เชื่อมโยงการจัดการความรู้กับการบริหารความเสี่ยง',[
+  ['L','องค์ความรู้ในขั้นตอนงานสำคัญส่งให้ HRD (สะสม)','9 เรื่อง','10 เรื่อง',50,'pass'],
+  ['N','ร้อยละ Critical Step ที่มีการแลกเปลี่ยนและถ่ายโอนความรู้ (สะสม)','60%','100%',50,'pass']]],
+ ['แผนงานประจำ','ส่งเสริมแบบอย่างที่ดีด้านการจัดการความรู้ของผู้บริหาร',[
+  ['L','องค์ความรู้จากการถ่ายทอดโดยผู้บริหารระดับหัวหน้าส่วนขึ้นไป','5 เรื่อง','56 เรื่อง',52,'pass'],
+  ['L','เรื่องที่สายงานส่งเสริมการใช้ความรู้ในการพัฒนางาน','2 เรื่อง/สายงาน','18 เรื่อง (รวม)',52,'check'],
+  ['L','คะแนนสำรวจการนำองค์กรด้าน KM','4.10 คะแนน','4.44 คะแนน',52,'pass'],
+  ['L','คะแนนการรับรู้และเข้าใจวิสัยทัศน์ ทิศทาง นโยบาย และเป้าหมาย KM','4.38 คะแนน (+0.02 จาก 4.36)','4.37 คะแนน',52,'miss'],
+  ['N','การสื่อสารนโยบายและเป้าหมาย KM โดยผู้บริหารระดับสูง','2 ครั้ง/สายงาน/ปี','53 ครั้ง (รวม)',52,'check']]]
+];
+const strategic=[
+ ['KMO1','บุคลากรที่มีพฤติกรรมสอดคล้องกับค่านิยม A & T : KM',['70%','87.8%',7],['75%','89.26%',4],'≥ 80%','รายงานปี 2569 อ้างผลสำรวจปีล่าสุด'],
+ ['KMO2','องค์ความรู้สนับสนุน SO และกระบวนการสำคัญ',['90 เรื่อง','148 เรื่อง',7],['120 เรื่อง','130 เรื่อง',4],'150 เรื่อง','ฐานการนับต่างกัน: ปี 2569 ระบุสะสม 65 ผลงานปี 2568 + 65 ผลงานปี 2569 จากโครงการ 1 ฝ่าย 1 นวัตกรรม (หน้า 5) ไม่ใช้ 148 เป็นฐานสะสมต่อโดยตรง']
+];
 
-  <h1 style="color:#123b65;">
-    Tipada's Digital Lab
-  </h1>
+let actionProject='all';
+const actionBadge=(status)=>'<span class="ap-badge '+status+'">'+({pass:'บรรลุเป้าหมาย',miss:'ต่ำกว่าเป้า',check:'ตรวจสอบรายสายงาน',pending:'ระหว่างดำเนินงาน',na:'ไม่อยู่ในชุดตัวชี้วัดปีนี้'}[status])+'</span>';
+function apTable(title,desc,headers,rows,note='',cls=''){
+ return '<section class="panel ap-panel '+cls+'"><div class="panel-head"><div><h2>'+title+'</h2>'+ (desc?'<p>'+desc+'</p>':'') +'</div></div><div class="table-scroll"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(i===0?' class="ap-first"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+ (note?'<div class="note">'+note+'</div>':'') +'</section>';
+}
+function apType(t){return '<span class="ap-type '+(t==='L'?'lag':'lead')+'">'+(t==='L'?'Lagging':'Leading')+'</span>'}
+function apSource(y,p){return '<span class="ap-source">รายงาน '+y+' หน้า '+p+'</span>'}
+function apPair(v,y){return v?'<div class="ap-pair"><strong>'+v[1]+'</strong><small>เป้า '+v[0]+'</small>'+apSource(y,v[2])+'</div>':'<span class="empty">— ไม่ได้กำหนด</span>'}
+function apPlan70(t){return t?'<div class="ap-pair"><strong>เป้า '+t+'</strong>'+actionBadge('pending')+'<small>อ้างอิงแผนในรายงาน 2569</small></div>':'<span class="empty">—</span>'}
+function apStats(cards){return '<div class="stats ap-stats">'+cards.map(([label,value,detail])=>'<div class="stat"><small>'+label+'</small><b>'+value+'</b><small>'+detail+'</small></div>').join('')+'</div>'}
+function apProjectFilter(){
+ return '<label><span class="label">โครงการ</span><select id="ap-project-filter"><option value="all"'+(actionProject==='all'?' selected':'')+'>ทุกโครงการ (7)</option>'+projectDefs.map(([id,name])=>'<option value="'+id+'"'+(actionProject===id?' selected':'')+'>'+id+' · '+name+'</option>').join('')+'</select></label>';
+}
+function apReportYears(){
+ const a=plans.filter(p=>p[3]).length,b=plans.filter(p=>p[4]).length,c=plans.filter(p=>p[5]).length;
+ return '<div class="ap-year-grid">'+[['2568',a,'2566–2570'],['2569',b,'2569–2573'],['2570',c,'2569–2573']].map(([y,n,master])=>'<button class="ap-year-card" data-year="'+y+'" type="button"><div class="ap-year-top"><span>ปีงบประมาณ</span>'+ (y==='2570'?actionBadge('pending'):'<span class="ap-badge pass">มีผลรายงานแล้ว</span>')+'</div><strong>'+y+'</strong><span class="ap-year-detail">'+(y==='2570'?n+' ตัวชี้วัดตามแผนในรายงาน 2569':n+' / '+n+' ตัวชี้วัดหลักบรรลุเป้าหมาย')+'</span>'+(y==='2570'?'<div class="ap-no-progress">รอผลการดำเนินงาน</div>':'<div class="ap-progress" role="presentation"><span style="width:100%"></span></div>')+'<small>'+(y==='2570'?'ยังไม่มีผลจริง ไม่ใช่ 0%':'บรรลุตามค่าที่รายงาน '+n+'/'+n+' ตัวชี้วัด (100%)')+'</small><span class="ap-source">แผนแม่บท '+master+'</span></button>').join('')+'</div>';
+}
+function renderAction(){
+ const isCompare=year==='compare', is70=year==='2570', index=year==='2568'?3:4;
+ let h='<div class="ap-intro"><div><strong>แผนปฏิบัติการภายใต้แผนแม่บทด้าน KM</strong><p>ขับเคลื่อน 2 วัตถุประสงค์เชิงกลยุทธ์ ผ่าน 7 โครงการหลัก</p></div><span class="ap-source">ข้อมูลจากรายงานปี 2568 และ 2569</span></div>';
+ h+='<div class="toolbar ap-toolbar">'+yearFilter()+apProjectFilter()+'</div>';
+ if(isCompare)h+=apReportYears();
+ else {
+  const n=plans.filter(p=>is70?p[5]:p[index]).length;
+  h+=apStats([['โครงการหลัก','7','2 วัตถุประสงค์เชิงกลยุทธ์'],[is70?'ตัวชี้วัดตามแผน':'ตัวชี้วัดหลักที่บรรลุเป้าหมาย',is70?String(n):n+' / '+n,is70?'เป้าหมายตามรายงาน 2569':'ไม่รวมแผนสายงานและแผนงานประจำ'],[is70?'ผลการดำเนินงาน':'สัดส่วนตัวชี้วัดหลักที่บรรลุเป้าหมาย',is70?'—':'100%',is70?'ยังไม่สิ้นสุดปีงบประมาณ':'คำนวณจากรายการ KPI โครงการหลัก']]);
+ }
+ if(is70)h+='<div class="ap-notice"><strong>ปีงบประมาณ 2570 อยู่ระหว่างดำเนินงาน</strong><p>ค่าเป้าหมายในหน้านี้อ้างอิงจากคอลัมน์ปี 2570 ในรายงานผลปี 2569 เท่านั้น ยังไม่ได้ตรวจสอบกับแผนปฏิบัติการปี 2570 ฉบับจริง และยังไม่มีผลการดำเนินงานที่ส่งมา</p></div>';
+ else if(isCompare)h+='<div class="ap-notice"><strong>แนวทางอ่านข้อมูลเปรียบเทียบ</strong><p>ปี 2568 ใช้แผนแม่บท 2566–2570 ส่วนปี 2569 ใช้แผนแม่บท 2569–2573 ตัวชี้วัดบางรายการเปลี่ยนนิยาม หน่วยนับ หรือเกณฑ์ประเมิน จึงแสดงแยกตามปีและไม่คำนวณแนวโน้มจากตัวชี้วัดที่ไม่เทียบเคียงกัน</p></div>';
+ if(actionProject==='all'){
+  const sr=strategic.map(([id,name,a,b,t,note])=>[id+'<br><small>'+name+'</small>',...(isCompare?[apPair(a,'2568'),apPair(b,'2569'),apPlan70(t)]:is70?[t,actionBadge('pending'),apSource('2569',4)]:[(year==='2568'?a:b)[0],(year==='2568'?a:b)[1],actionBadge('pass'),apSource(year,(year==='2568'?a:b)[2])]),'<small>'+note+'</small>']);
+  h+=apTable('ผลลัพธ์วัตถุประสงค์เชิงกลยุทธ์','ระดับแผนแม่บท (Strategic Objectives)',isCompare?['SO / ตัวชี้วัด','2568 ผลจริง / เป้า','2569 ผลจริง / เป้า','2570 เป้าหมาย','หมายเหตุ']:is70?['SO / ตัวชี้วัด','เป้าหมาย','สถานะ','แหล่งอ้างอิง','หมายเหตุ']:['SO / ตัวชี้วัด','เป้าหมาย','ผลจริง','สถานะ','แหล่งอ้างอิง','หมายเหตุ'],sr,'ค่าเป้าหมายและผลจริงตามรายงานแต่ละปี; KMO2 มีฐานการนับต่างกัน','ap-strategic');
+ }
+ const ps=projectDefs.filter(p=>actionProject==='all'||p[0]===actionProject);
+ let prev='';
+ for(const [id,name,so] of ps){
+  if(so!==prev){prev=so;h+='<div class="ap-group-title"><b>'+so+'</b><h2>'+(so==='KMO1'?'เป็นองค์กรแห่งการเรียนรู้':'นำความรู้ไปใช้ในการพัฒนาผลผลิต')+'</h2></div>'}
+  const entries=plans.filter(p=>p[0]===id&&(isCompare|| (is70?p[5]:p[index])));
+  const rows=entries.map(p=>{
+   const [_,type,label,a,b,t,note]=p;
+   const first=apType(type)+'<div>'+label+'</div>'+(note?'<small class="ap-inline-note">'+note+'</small>':'');
+   if(isCompare)return [first,apPair(a,'2568'),apPair(b,'2569'),apPlan70(t)];
+   if(is70)return [first,t,actionBadge('pending'),apSource('2569',b[2])];
+   const v=p[index];return [first,v[0],v[1],actionBadge('pass'),apSource(year,v[2])];
+  });
+  const count68=entries.filter(p=>p[3]).length,count69=entries.filter(p=>p[4]).length;
+  h+=apTable(id+' · โครงการ'+name,isCompare?'2568: '+count68+' KPI · 2569: '+count69+' KPI':is70?entries.length+' ค่าเป้าหมายอ้างอิงจากรายงาน 2569':entries.length+' ตัวชี้วัดบรรลุเป้าหมาย',isCompare?['ตัวชี้วัด','2568 ผลจริง / เป้า','2569 ผลจริง / เป้า','2570 เป้าหมาย']:is70?['ตัวชี้วัด','เป้าหมาย','สถานะ','อ้างอิง']:['ตัวชี้วัด','เป้าหมาย','ผลจริง','สถานะ','อ้างอิง'],rows,isCompare?'ช่องว่างหมายถึงไม่มีตัวชี้วัดนั้นในชุด KPI ของปีดังกล่าว ไม่ใช่ผลเท่ากับศูนย์':'','ap-project');
+ }
+ if(actionProject==='all'&&(isCompare||year==='2568')){
+  h+='<div class="ap-group-title"><b>2568</b><h2>แผนสายงานและแผนงานประจำเพิ่มเติม</h2></div><p class="ap-explain">นอกเหนือจาก 7 โครงการหลัก ตามรายงานปี 2568 แผนเหล่านี้ไม่ได้แสดงเป็นชุดโครงการเพิ่มเติมในรายงานปี 2569 ที่ได้รับ จึงไม่รวมในอัตราบรรลุเป้าหมายของ 7 โครงการหลัก</p>';
+  for(const [id,name,items] of extra68){
+   h+=apTable(id+' · '+name,'ปีงบประมาณ 2568',['ตัวชี้วัด / รายการวัดผล','เป้าหมาย','ผลจริง','สถานะ','อ้างอิง'],items.map(([type,label,t,a,p,status])=>[apType(type)+'<div>'+label+'</div>',t,a,actionBadge(status),apSource('2568',p)]),'เป้าหมายรายสายงานที่มีเพียงยอดรวมในตารางรายงานยังไม่สรุปว่าครบทุกสายงาน','ap-extra');
+  }
+ }
+ h+='<section class="panel ap-sources"><div class="panel-head"><div><h2>แหล่งข้อมูลและขอบเขต</h2><p>แหล่งอ้างอิงรายงานที่ใช้ในการจัดทำ</p></div></div><div class="ap-source-body"><p><b>2568:</b> รายงานผลการดำเนินงานตาม Action Plan (30 ก.ย.) — 56 หน้า</p><p><b>2569:</b> รายงานผลการดำเนินงานตาม Action Plan (25 ก.ย.) — 39 หน้า</p><p>ใช้ตัวเลขจากตาราง KPI รายโครงการเป็นหลักเมื่อข้อมูลในรายงานมีความแตกต่างกัน โดยแยกแผนสายงาน/งานประจำจากโครงการหลัก ไม่รวมรายชื่อบุคลากร รายละเอียดเชิงปฏิบัติการ หรือลิงก์ภายใน</p><p><strong>สำหรับใช้งานส่วนตัว:</strong> โปรดตรวจสอบสิทธิ์และการอนุญาตเผยแพร่ข้อมูลก่อนนำไปแสดงบนเว็บไซต์สาธารณะ</p></div></section>';
+ return h;
+}
 
-  <p>Knowledge • Engineering • Innovation</p>
-
-  <h2>ยินดีต้อนรับสู่เว็บไซต์ของฉัน</h2>
-
-  <p>เว็บไซต์ส่วนตัวแห่งแรกของฉัน</p>
-
+function render(){
+if(page==='home'){breadcrumb.textContent='หน้าหลัก';content.innerHTML=`<section class="hero"><div class="eyebrow">PERSONAL DIGITAL WORKSPACE</div><h1>Tipada's Digital Lab</h1><p>ศูนย์กลางการติดตามแผนงาน กิจกรรม องค์ความรู้ และผลการดำเนินงานด้านการจัดการความรู้และนวัตกรรมองค์กร</p><div class="hero-strip"><div><b>6</b> โมดูล</div><div><b>3</b> ปีงบประมาณ</div><div><b>9</b> สายงาน</div></div></section><div class="section-title"><h2>งานบริหารจัดการองค์ความรู้</h2><p>เลือกโมดูลที่ต้องการดูข้อมูล</p></div><div class="modules">${modules.map(m=>`<button type="button" class="module-card" data-page="${m.id}"><span class="module-icon" aria-hidden="true">${m.icon}</span><h3>${m.name}</h3><p>${m.desc}</p><span class="link">เปิดโมดูล →</span></button>`).join('')}</div><p class="footnote">ต้นแบบเว็บไซต์ส่วนตัว • Action Plan มีข้อมูลสรุปปี 2568–2569; โมดูลอื่นรอเพิ่มข้อมูล</p>`;return}
+const m=modules.find(x=>x.id===page);breadcrumb.textContent=m.en;let h=`<div class="heading"><div><div class="eyebrow">${m.en}</div><h1>${m.name}</h1><p>${m.desc}</p></div><span class="status">${page==='action-plan'?'ข้อมูล 2568–2569':'เตรียมพื้นที่ข้อมูล'}</span></div>`;
+if(page==='action-plan'){h+=renderAction();content.innerHTML=h;return;}
+if(page==='activities'||page==='contest'){const contest=page==='contest';h+=`<div class="toolbar">${yearFilter()}${unitFilter()}</div>`;h+=stats(contest?[['ผู้เข้าร่วม',yearText()],['ผลงานที่ส่งประกวด',yearText()],['ผลงานได้รับรางวัล',yearText()]]:[['กิจกรรมทั้งหมด',yearText()],['กิจกรรมบรรลุเป้าหมาย',yearText()],['สายงานที่รายงาน','จาก 9 สายงาน']]);const us=unit==='all'?units:units.filter((_,i)=>String(i)===unit);h+=year==='compare'?tab(contest?'เปรียบเทียบผลการประกวด 9 สายงาน':'เปรียบเทียบผลการดำเนินงานรายสายงาน',contest?'จำนวนผลงานที่ส่งประกวด (ผลงาน)':'ร้อยละกิจกรรมที่บรรลุเป้าหมาย (%)',['สายงาน','2568','2569','2570'],us.map(u=>[u,dash,dash,dash])):tab(contest?'ผลการประกวดรายสายงาน':'รายงานกิจกรรมและเป้าหมาย',yearText(),contest?['สายงาน','ผู้เข้าร่วม','ผลงาน','รางวัล']:['สายงาน','เป้าหมาย','ผลจริง','% สำเร็จ'],us.map(u=>[u,dash,dash,dash]));h+=detail(contest?'รายละเอียดผลงานประกวด':'รายละเอียดกิจกรรมรายสายงาน',contest?['ชื่อผลงาน / ประเภท','สายงาน / หน่วยงาน','ผลการพิจารณา / รางวัล','หลักฐานและไฟล์ผลงาน']:['กิจกรรม / ตัวชี้วัด','ค่าเป้าหมาย','ผลการดำเนินงาน','สถานะ / หลักฐาน']);}
+if(page==='media'){h+=`<div class="toolbar"><div><span class="label">ประเภทสื่อ</span>${buttonSet('media',[['all','ทั้งหมด'],['infographic','Infographic'],['video','Video']],media)}</div></div><div class="media-grid">${(media==='all'||media==='infographic')?`<article class="media-card"><div class="media-thumb"><span class="type">Infographic</span>▧</div><div class="media-body"><h3>พื้นที่สำหรับอินโฟกราฟิก</h3><p>ชื่อสื่อ • หัวข้อ • วันที่เผยแพร่</p></div></article>`:''}${(media==='all'||media==='video')?`<article class="media-card"><div class="media-thumb video"><span class="type">Video</span>▶</div><div class="media-body"><h3>พื้นที่สำหรับวิดีโอ</h3><p>ชื่อวิดีโอ • วันที่เผยแพร่ • ลิงก์รับชม</p></div></article>`:''}</div>`;h+=detail('ข้อมูลสื่อประชาสัมพันธ์',['ชื่อสื่อ','ประเภทสื่อ','วันที่เผยแพร่','ไฟล์ต้นฉบับ / URL']);}
+if(page==='training'){h+=`<div class="toolbar">${yearFilter()}</div>`+stats([['หลักสูตรทั้งหมด',yearText()],['ผู้เข้าร่วมอบรม',yearText()],['ผลประเมินการอบรม',yearText()]]);h+=tab('หลักสูตรและประวัติการจัดอบรม','แผนการอบรมและรายงานผลตามปีงบประมาณ',['ชื่อหลักสูตร','วันที่จัด','ผู้เข้าอบรม','ผลการอบรม'],[['ยังไม่มีรายการ',dash,dash,dash]]);h+=detail('รายละเอียดหลักสูตร',['ชื่อหลักสูตร / วัตถุประสงค์','กลุ่มเป้าหมาย / วิทยากร','วัน เวลา สถานที่','เอกสารประกอบ / วิดีโอ','จำนวนผู้ผ่านการอบรม','ผลประเมินและการนำความรู้ไปใช้']);}
+if(page==='survey'){h+=`<div class="toolbar">${yearFilter()}<label><span class="label">ประเภทแบบสำรวจ</span><select id="survey-filter"><option value="all"${survey==='all'?' selected':''}>ทุกประเภท</option>${surveyTypes.map(([id,n])=>`<option value="${id}"${survey===id?' selected':''}>${n}</option>`).join('')}</select></label></div>`;h+=stats([['แบบสำรวจทั้งหมด',yearText()],['จำนวนผู้ตอบแบบสำรวจ',yearText()],['ผลการประเมิน',yearText()]]);const surveys=survey==='all'?surveyTypes:surveyTypes.filter(x=>x[0]===survey);h+=`<div class="section-title"><h2>ประเภทแบบสำรวจที่เสนอ</h2><p>จัดหมวดหมู่เอกสารและผลการสำรวจเมื่อได้รับข้อมูลจริง</p></div><div class="survey-grid">${surveys.map(([id,n,d])=>`<article class="survey-card"><h3>${n}</h3><p>${d}</p><span class="status">รอเพิ่มข้อมูล</span></article>`).join('')}</div>`;h+=year==='compare'?tab('เปรียบเทียบผลสำรวจย้อนหลัง','แสดงผลตามตัวชี้วัดของแบบสำรวจและหน่วยวัดจริงเมื่อเพิ่มข้อมูล',['ประเภทแบบสำรวจ','2568','2569','2570'],surveys.map(x=>[x[1],dash,dash,dash])):tab('ผลการสำรวจ '+year,'จำนวนผู้ตอบ ผลการประเมิน และข้อเสนอแนะ',['ประเภทแบบสำรวจ','ผู้ตอบ','ผลประเมิน','ข้อเสนอแนะ'],surveys.map(x=>[x[1],dash,dash,dash]));h+=detail('รายละเอียดแบบสำรวจ',['ชื่อแบบสำรวจ / วัตถุประสงค์','กลุ่มเป้าหมาย / ช่วงเวลา','ลิงก์แบบสำรวจ','จำนวนผู้ตอบ / อัตราการตอบ','ผลการวิเคราะห์ / หน่วยวัด','ข้อเสนอแนะและแผนปรับปรุง']);}
+h+='<p class="footnote">ต้นแบบสำหรับออกแบบโครงสร้างข้อมูล • ยังไม่ใช่ระบบรายงานภายใน กปน.</p>';content.innerHTML=h;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===toggle){const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));return}if(b.dataset.page){go(b.dataset.page);return}if(b.dataset.year){year=b.dataset.year;render();return}if(b.dataset.media){media=b.dataset.media;render();return}});
+document.addEventListener('change',e=>{if(e.target.id==='ap-project-filter'){actionProject=e.target.value;render()}if(e.target.id==='unit-filter'){unit=e.target.value;render()}if(e.target.id==='survey-filter'){survey=e.target.value;render()}});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'home';if(id!==page)go(id)});
+go(location.hash.slice(1)||'home');
+})();
+</script>
 </body>
 </html>
