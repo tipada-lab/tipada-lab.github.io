@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ประกวดบทความ KM OPA และ LL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ประกาศทางการของหน่วยงาน อ่านง่าย อบอุ่น
+   IDEA: บอร์ดประกาศการประกวด + ใบให้คะแนนของกรรมการ
+   PICTURE: แถบน้ำเงินพร้อมเส้นเวลา ตัวนับวันปิดรับ และบัตรรางวัล OPA/LL; แท่นรางวัลในหน้าผล
+   COLOUR/TYPE: น้ำเงินประปา ฟ้าอ่อน ทองรางวัล; Anuphan หัวเรื่อง + Sarabun เนื้อหา
+   LAYOUT: แถบนำทางบน แต่ละหน้าเป็นแถบเต็มกว้าง เนื้อหาไม่เกิน 1240px */
+:root{color-scheme:light dark;--bg:light-dark(#f3f7fb,#0c1520);--ink:light-dark(#0f1e2e,#e6eef6);--mut:light-dark(#4f6274,#9db0c2);--pan:light-dark(#fff,#132232);--line:light-dark(#d3dee9,#26394d);--blue:light-dark(#0b5aa2,#3f93e0);--deep:light-dark(#073e72,#0a2440);--sky:light-dark(#e2eef9,#16304a);--gold:light-dark(#b07800,#f0b93a);--goldbg:light-dark(#fff4d6,#3a2c0c);--red:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1f7a44,#6fd197)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anuphan,Sarabun,sans-serif;line-height:1.2;margin:0 0 .4em;text-wrap:balance}h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}a{color:var(--blue)}.mut{color:var(--mut)}.small{font-size:14px}.nw{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font:600 16px Sarabun,sans-serif;cursor:pointer;text-decoration:none}.btn.g{background:transparent;color:var(--blue)}.btn.sm{min-height:36px;padding:0 12px;font-size:15px}.btn.dz{border-color:var(--red);color:var(--red);background:transparent}.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--pan);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-height:44px}textarea{min-height:110px;resize:vertical}
+label.f{display:block;font-weight:600;margin:14px 0 6px}.hint{font-size:14px;color:var(--mut);margin-top:4px}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:600}td.n,th.n{text-align:end;white-space:nowrap}
+.pill{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--sky);color:var(--blue);font-weight:600;font-size:14px}.pill.gold{background:var(--goldbg);color:var(--gold)}.pill.ok{color:var(--ok)}
+.msg{margin-top:12px;font-weight:600}.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);max-width:none}
+.brand{font:700 18px Anuphan,sans-serif;white-space:nowrap;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{flex:none;color:#d7e7f7;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:16px}
+nav a[aria-current=page]{background:rgba(255,255,255,.16);color:#fff}
+#status{background:var(--goldbg);color:var(--ink);padding:8px max(5vw,16px);font-size:15px}#status.bad{background:light-dark(#fde7e5,#3a1714)}
+@media(max-width:700px){header .wrap{flex-wrap:wrap;gap:0}nav{flex-basis:100%}}
+</style>
+<header><div class="wrap"><a class="brand" href="#home"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1C7 7 2 12 2 17a9 9 0 0 0 18 0c0-5-5-10-9-16z" fill="#7cc4ff"/></svg>ประกวด KM 2570</a>
+<nav aria-label="เมนูหลัก"><a href="#home">เงื่อนไขการประกวด</a><a href="#submit">ส่งผลงาน</a><a href="#entries">ผลงานทั้งหมด</a><a href="#judge">สำหรับกรรมการ</a><a href="#results">ผลการตัดสิน</a><a href="#km2569">KM 2567–69</a><a href="#admin" id="nav-admin" hidden>ผู้ดูแล</a></nav></div></header>
+<div id="status" role="status">กำลังเชื่อมต่อข้อมูลการประกวด…</div>
+
+<main>
+<!-- ===== HOME ===== -->
+<section id="v-home" class="view">
+<style>
+.hero{background:var(--blue);color:#fff;background-image:radial-gradient(1200px 400px at 90% -10%,rgba(255,255,255,.18),transparent 60%),linear-gradient(180deg,var(--blue),var(--deep))}
+.hero h1{color:#fff;max-width:20ch}.hero .lead{max-width:62ch;color:#dcebfa;font-size:18px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:end;margin-top:8px}
+.count{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:20px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.count b{display:block;font:700 clamp(34px,5vw,56px)/1 Anuphan,sans-serif}.count span{font-size:14px;color:#cfe3f7}
+.tl{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tl li{border-top:4px solid rgba(255,255,255,.3);padding:12px 4px 0}.tl li.done{border-color:#7cc4ff}.tl li.now{border-color:var(--gold)}
+.tl .d{font:700 20px Anuphan,sans-serif}.tl .s{font-size:15px;color:#dcebfa}.tl .now .tag{display:inline-block;margin-top:4px;background:#f0b93a;color:#2a1c00;border-radius:99px;padding:0 10px;font-size:13px;font-weight:600}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hero .btn{background:#fff;color:var(--deep);border-color:#fff}.hero .btn.g{background:transparent;color:#fff}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cat h3{font-size:22px;margin-bottom:2px}.cat .code{font:700 15px Anuphan;color:var(--blue)}
+.ladder{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.ladder li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--sky)}.ladder li:first-child{background:var(--goldbg)}
+.ladder b{font-family:Anuphan}.ladder .p{font-weight:600;white-space:nowrap}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.rules ol{padding-inline-start:1.3em;margin:0}.rules li{margin-bottom:8px}
+.crit td:first-child{width:2.2em;color:var(--mut)}
+@media(max-width:820px){.hgrid,.cats,.rules{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="hero band"><div class="wrap">
+<span class="pill gold" id="h-phase">เปิดรับผลงาน</span>
+<div class="hgrid"><div><h1 id="h-title">โครงการประกวดเพื่อสร้างองค์กรแห่งการเรียนรู้ ประจำปี 2570</h1>
+<p class="lead">การประกวดบทความองค์ความรู้ 2 ประเภท คือ OPA บทความแนวทางปฏิบัติที่เป็นเลิศ และ Lesson Learned บทเรียนที่ต้องทบทวนเพื่อการเรียนรู้ ส่งได้ทั้งแบบเดี่ยวและทีม ตัดสินโดยคณะทำงานย่อยฯ ของแต่ละสายงาน</p>
+<div class="cta"><a class="btn" href="#submit">ส่งผลงานเข้าประกวด</a><a class="btn g" href="#entries">ดูผลงานที่ส่งแล้ว</a></div></div>
+<div class="count"><div><b id="h-left">–</b><span id="h-leftlab">วันก่อนปิดรับ</span></div><div><b id="h-opa">0</b><span>ผลงาน OPA</span></div><div><b id="h-ll">0</b><span>ผลงาน LL</span></div></div></div>
+<ol class="tl" id="h-tl"></ol>
+<p class="small" id="h-sample" style="color:#cfe3f7;margin:12px 0 0" hidden>วันที่ในกำหนดการเป็นค่าตัวอย่าง ผู้ดูแลแก้ไขได้ในหน้า "ผู้ดูแล"</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>ประเภทผลงานและรางวัล</h2><p class="mut">รางวัลมอบให้แยกตามสายงาน (9 สายงาน) ในแต่ละประเภท ผลงานต้องได้ทั้งอันดับและคะแนนถึงเกณฑ์ขั้นต่ำจึงจะได้รับรางวัลนั้น</p>
+<div class="cats" id="h-cats"></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap rules">
+<div class="panel"><h2>เงื่อนไขการส่งผลงาน</h2><ol>
+<li>ผู้มีสิทธิ์ส่ง: ผู้บริหาร พนักงาน และผู้ปฏิบัติงานการประปานครหลวง ส่งได้แบบเดี่ยวหรือทีม</li>
+<li>เขียนแบบเรื่องเล่า (Story Telling) ความยาวไม่จำกัดจำนวนหน้า หรือทำเป็นคลิปวิดีโอ แนะนำความยาวประมาณ 15–20 นาที</li>
+<li><b>ต้องเผยแพร่องค์ความรู้ในระบบ KM Portal</b> แล้วส่งลิงก์ผลงานผ่านแบบฟอร์มในหน้า "ส่งผลงาน"</li>
+<li>เลือกประเภท (OPA หรือ LL) และสายงานให้ถูกต้อง เพราะผลงานจะถูกพิจารณาและจัดอันดับภายในสายงานนั้น</li>
+<li>ต้องการแก้ไขผลงาน ให้ส่งแบบฟอร์มใหม่ด้วยบัญชีเดิมและประเภทเดิมก่อนวันปิดรับ ระบบใช้คำตอบล่าสุด</li>
+<li>ผลงานแต่ละชิ้นได้รับรหัส เช่น OPA-8-03 เพื่อให้กรรมการอ้างอิงตอนให้คะแนน</li>
+<li>คณะทำงานย่อยฯ สายงานเป็นผู้พิจารณาตัดสิน กรณีกรรมการส่งผลงานเข้าประกวดเอง ให้งดลงคะแนนผลงานของตนเอง (ระบบไม่นับคะแนนนั้น)</li>
+<li>คะแนนของผลงานคือคะแนนเฉลี่ยจากกรรมการในสายงานที่ให้คะแนนผลงานนั้น</li>
+</ol></div>
+<div class="panel"><h2>เกณฑ์การตัดสิน</h2><p class="mut small">คะแนนเต็ม 100: เกณฑ์กลาง 90 คะแนน (ข้อ 1–7) และคะแนนพิเศษเฉพาะสายงาน 10 คะแนน (ข้อ 8)</p>
+<div role="tablist" style="display:flex;gap:8px;margin-bottom:8px" id="h-ctab"></div>
+<div class="scroll"><table class="crit"><tbody id="h-crit"></tbody></table></div>
+<h3 style="font-size:17px;margin-top:18px">ข้อ 8 คะแนนพิเศษ: เกณฑ์ที่แต่ละสายงานกำหนด (10 คะแนน)</h3><p class="small mut" style="margin-top:0">ผลงานแข่งกันภายในสายงานเดียวกัน จึงใช้เกณฑ์ข้อ 8 ของสายงานที่ส่งประกวด</p><div class="scroll"><table class="stack"><thead><tr><th>สายงาน</th><th>เกณฑ์ข้อ 8</th></tr></thead><tbody id="h-c8"></tbody></table></div></div>
+</div></div>
+</section>
+
+<!-- ===== SUBMIT ===== -->
+<section id="v-submit" class="view band" hidden>
+<style>
+.sgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.big{display:flex;flex-direction:column;gap:14px}.big .btn{min-height:56px;font-size:18px;align-self:flex-start}
+.steps{margin:0;padding-inline-start:1.3em}.steps li{margin-bottom:10px}
+.qlist{margin:0;padding-inline-start:1.4em;font-size:15px}.qlist li{margin-bottom:4px}
+@media(max-width:820px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap"><h2>ส่งผลงานเข้าประกวด</h2><p class="mut" id="s-state"></p>
+<div class="sgrid"><div class="panel big"><h3 style="font-size:22px">ส่งผ่านแบบฟอร์มออนไลน์</h3>
+<ol class="steps"><li>เผยแพร่ผลงานในระบบ <b>KM Portal</b> ให้เรียบร้อย แล้วคัดลอกลิงก์ไว้</li><li>กดปุ่มด้านล่างเพื่อเปิดแบบฟอร์ม ลงชื่อเข้าใช้ด้วยบัญชีของ กปน.</li><li>เลือกประเภท สายงาน และรูปแบบการส่ง (เดี่ยว/ทีม) กรอกชื่อผลงาน วางลิงก์ แล้วกดส่ง</li><li>ผลงานจะขึ้นในหน้า "ผลงานทั้งหมด" พร้อมรหัสผลงาน หลังผู้ดูแลนำเข้าข้อมูลรอบถัดไป</li></ol>
+<div id="s-go"></div></div>
+<aside class="panel"><h3>เตรียมข้อมูลก่อนกรอก</h3><ul class="qlist"><li>ประเภท: OPA หรือ Lesson Learned</li><li>สายงาน สังกัด และฝ่ายของผู้ส่ง</li><li>ชื่อ-นามสกุล ตำแหน่ง และหน่วยงาน</li><li>ถ้าส่งแบบทีม: ชื่อทีม และรายชื่อสมาชิกพร้อมหน่วยงาน</li><li>ชื่อผลงาน และลิงก์ใน KM Portal</li><li>สรุปผลงานโดยย่อ</li></ul>
+<p class="small mut" style="margin-top:14px">ส่งได้ประเภทละ 1 ผลงานต่อผู้ส่ง ถ้าส่งซ้ำในประเภทเดิม ระบบใช้คำตอบล่าสุดแทนของเดิม ชื่อผลงาน ชื่อสมาชิก หน่วยงาน ลิงก์ และสรุป จะแสดงในหน้า "ผลงานทั้งหมด"</p></aside></div></div>
+</section>
+
+<!-- ===== ENTRIES ===== -->
+<section id="v-entries" class="view band" hidden>
+<style>
+.filt{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.filt>*{flex:1 1 200px;width:auto}
+.code{font:700 15px Anuphan,sans-serif;color:var(--blue);white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:14px}
+#e-tbl td:nth-child(2){min-width:16em}
+</style>
+<div class="wrap"><h2>ผลงานที่ส่งเข้าประกวด</h2><p class="mut" id="e-sum"></p>
+<div class="filt"><input id="e-q" type="search" placeholder="ค้นหารหัส ชื่อผลงาน ชื่อทีม หรือชื่อผู้ส่ง" aria-label="ค้นหา"><select id="e-cat" aria-label="ประเภท"><option value="">ทุกประเภท</option><option value="OPA">OPA</option><option value="LL">Lesson Learned</option></select><select id="e-line" aria-label="สายงาน"></select><select id="e-fai" aria-label="สังกัดและฝ่าย"></select></div>
+<div id="e-list"></div></div>
+</section>
+
+<!-- ===== JUDGE ===== -->
+<section id="v-judge" class="view band" hidden>
+<style>
+.jg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.crit2 li{margin-bottom:12px}.crit2 ul{margin:4px 0 0;padding-inline-start:1.2em;font-size:15px;color:var(--mut)}
+@media(max-width:820px){.jg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap"><h2>สำหรับคณะกรรมการ</h2><p class="mut">กรรมการแต่ละท่านให้คะแนนผ่านแบบฟอร์ม 1 ครั้งต่อ 1 ผลงาน คำตอบของแต่ละท่านไม่แสดงให้กรรมการท่านอื่นเห็น</p>
+<div class="jg"><div class="panel"><h3>ขั้นตอนการให้คะแนน</h3><ol class="steps">
+<li>ไปที่หน้า <a href="#entries">ผลงานทั้งหมด</a> แล้วเลือกสายงานที่ท่านรับผิดชอบ จดรหัสผลงานและเปิดอ่านผลงานใน KM Portal</li>
+<li>เปิดแบบฟอร์มให้คะแนนตามประเภทผลงาน (ปุ่มด้านล่าง)</li>
+<li>กรอกชื่อของท่าน เลือกสายงาน ใส่รหัสผลงาน และให้คะแนนทั้ง 8 ข้อตามแนวทางด้านขวา</li>
+<li>ส่งแบบฟอร์ม แล้วเปิดฟอร์มใหม่สำหรับผลงานถัดไป หากต้องการแก้คะแนน ให้ส่งฟอร์มของผลงานนั้นอีกครั้ง ระบบใช้คำตอบล่าสุด</li>
+<li>งดให้คะแนนผลงานที่ท่านเป็นผู้ส่งหรือเป็นสมาชิกทีม (ระบบไม่นับคะแนนนั้น)</li></ol>
+<div id="j-go" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"></div></div>
+<div class="panel"><h3>แนวทางการให้คะแนน</h3><div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><span id="j-tab" style="display:flex;gap:8px"></span><select id="j-line" style="flex:1 1 220px;width:auto" aria-label="สายงานของท่าน (สำหรับเกณฑ์ข้อ 8)"></select></div><ol class="crit2" id="j-crit" style="padding-inline-start:1.3em;margin:0"></ol></div></div></div>
+</section>
+
+<!-- ===== RESULTS ===== -->
+<section id="v-results" class="view band" hidden>
+<style>
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:18px 0}
+.pod{background:var(--pan);border:1px solid var(--line);border-radius:14px 14px 0 0;padding:16px;text-align:center;display:flex;flex-direction:column;gap:4px;justify-content:flex-end}
+.pod .r{font:700 26px Anuphan;color:var(--gold)}.pod.p1{min-height:240px;background:var(--goldbg);border-color:var(--gold)}.pod.p2{min-height:200px}.pod.p3{min-height:170px}
+.pod .t{font-weight:600;line-height:1.35}.pod .sc{font:700 22px Anuphan}
+@media(max-width:640px){.podium{grid-template-columns:minmax(0,1fr)}.pod{min-height:0!important;border-radius:14px}}
+</style>
+<div class="wrap"><h2>ผลการตัดสิน</h2><div id="r-body"></div></div>
+</section>
+
+<!-- ===== KM 2569 ===== -->
+<section id="v-km2569" class="view" hidden>
+<style>
+.kmh{background:var(--sky);border-bottom:1px solid var(--line)}
+.kmh h2{font-size:clamp(28px,4vw,42px);max-width:34ch}
+.k9{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}
+.k9 div{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.k9 b{display:block;font:700 clamp(26px,3.4vw,36px)/1.1 Anuphan,sans-serif}.k9 span{font-size:14px;color:var(--mut)}
+.yrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.yr{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.yr h3{margin:0 0 4px;font-size:18px}.yr .big{font:700 clamp(34px,4.6vw,48px)/1 Anuphan,sans-serif}.yr .d{font-size:14px;color:var(--mut);margin-top:6px}.yr .ch{font-size:14px;font-weight:600}
+:root{--opa:light-dark(#0b5aa2,#3f93e0);--ll:light-dark(#d08a00,#c98a10);--y67:light-dark(#a9cbe9,#2b4f75);--y68:light-dark(#5a9ad6,#4a87c6);--y69:light-dark(#0b5aa2,#8cc4f5)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:4px 0 10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.bars{display:grid;gap:8px}
+.bar{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;cursor:pointer;padding:4px 6px;border-radius:8px}
+.bar:hover,.bar:focus-visible,.bar[aria-pressed=true]{background:var(--sky)}.bar:focus-visible{outline:3px solid var(--gold)}
+.bar .nm{font-size:15px;line-height:1.3}.bar .tr{display:flex;gap:2px;height:22px}.bar .tr i{display:block;height:100%;min-width:2px}.bar .tr i:first-child{border-radius:4px 0 0 4px}.bar .tr i:last-child{border-radius:0 4px 4px 0}.bar .tr i:only-child{border-radius:4px}
+.bar .tt{font:700 16px Anuphan,sans-serif;text-align:end}
+.trd{display:grid;gap:4px}
+.trow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line)}
+.trow .ys{display:grid;gap:3px}.trow .yb{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.trow .yb i{display:block;height:12px;border-radius:0 4px 4px 0;min-width:2px}.trow .yb b{font:600 14px Sarabun,sans-serif;color:var(--ink);text-align:end;white-space:nowrap}
+.trow .yb.w i{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(255,255,255,.55) 3px 5px)}
+#kt{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:8px 10px;border-radius:8px;max-width:260px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.kg{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.aw{display:inline-block;min-width:3.6em;text-align:center;padding:1px 8px;border-radius:99px;font-size:13px;font-weight:600;background:var(--sky);color:var(--blue);white-space:nowrap}.aw.g{background:var(--goldbg);color:var(--gold)}
+.sub td:first-child{padding-inline-start:1.6em}
+.ytab{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:820px){.yrs{grid-template-columns:minmax(0,1fr)}.bar,.trow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.6em}.trow{grid-template-columns:minmax(0,1fr)}.bar .nm{font-size:14px}}
+</style>
+<div class="band kmh"><div class="wrap"><span class="pill">ข้อมูลย้อนหลัง 3 ปี</span>
+<h2>การประกวด KM 2567–2569: แต่ละสายงานส่ง OPA และ LL อย่างไร</h2>
+<p class="mut" id="k-lead" style="max-width:72ch">กำลังโหลดข้อมูล…</p><div class="yrs" id="k-yrs"></div></div></div>
+
+<div class="band"><div class="wrap">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><h3 style="margin:0;flex:1 1 260px">แนวโน้ม 3 ปี แยกสายงาน</h3><select id="k-cat" style="width:auto;flex:0 1 200px" aria-label="ประเภท"><option value="">OPA + LL</option><option value="OPA">เฉพาะ OPA</option><option value="LL">เฉพาะ Lesson Learned</option></select></div>
+<div class="leg"><span><i style="background:var(--y67)"></i>2567</span><span><i style="background:var(--y68)"></i>2568</span><span><i style="background:var(--y69)"></i>2569</span><span>แถบลายเฉียง = ไฟล์รายงานเฉพาะผลงานที่ได้รางวัล</span></div>
+<div class="trd" id="k-trend"></div>
+<details style="margin-top:12px"><summary class="small" style="cursor:pointer;color:var(--blue)">ดูแนวโน้มเป็นตาราง</summary><div class="scroll"><table class="stack" style="margin-top:8px"><thead><tr><th>สายงาน</th><th class="n">2567</th><th class="n">2568</th><th class="n">2569</th><th class="n">เปลี่ยนแปลง 68→69</th></tr></thead><tbody id="k-ttbl"></tbody></table></div></details>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><h3 style="margin:0;flex:1 1 260px">รายปี: จำนวนผลงานแยกสายงาน</h3><div class="ytab" id="k-ytab" role="tablist" aria-label="ปี"></div></div>
+<div class="k9" id="k-kpi" style="margin:0 0 14px"></div>
+<div class="leg"><span><i style="background:var(--opa)"></i>OPA</span><span><i style="background:var(--ll)"></i>Lesson Learned</span><span>กดที่สายงานเพื่อดูรายฝ่ายและรายชื่อผลงาน</span></div>
+<div class="bars" id="k-bars" role="group" aria-label="จำนวนผลงานแยกสายงาน"></div>
+<details style="margin-top:12px"><summary class="small" style="cursor:pointer;color:var(--blue)">ดูเป็นตาราง</summary><div class="scroll"><table class="stack" style="margin-top:8px"><thead><tr><th>สายงาน</th><th class="n">OPA</th><th class="n">LL</th><th class="n">รวม</th><th class="n">ได้รางวัล</th><th class="n">ส่งแบบทีม</th></tr></thead><tbody id="k-tbl"></tbody></table></div></details>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap" id="k-det"></div></div>
+<div class="band small mut" style="padding-top:0"><div class="wrap"><b>ที่มาของข้อมูล:</b> เอกสารรายงานผู้ส่งผลงานประกวดที่คณะทำงานย่อยฯ แต่ละสายงานส่งให้ ฝนอ. ปี 2567, 2568 และ 2569 นับเฉพาะ OPA และ Lesson Learned (ไม่รวม OPL, OPK, AAR ของปี 2567 และไม่รวม KM Reward, 1 ฝ่าย 1 นวัตกรรม) · <b>ข้อควรทราบ:</b> ปี 2567 ไม่มีไฟล์ของสายงานบริหาร และไฟล์ส่วนใหญ่ของปีนั้นรายงานเฉพาะผลงานที่ได้รางวัล · สายงานผลิตน้ำและเทคโนโลยีดิจิทัลรายงานเฉพาะผลงานที่ได้รางวัลทั้ง 3 ปี ตัวเลขเหล่านี้จึงอาจต่ำกว่าจำนวนที่ส่งจริง · จัดฝ่ายตามอักษรย่อหน่วยงานเทียบกับโครงสร้างตามคำสั่ง กปน. ที่ 2745/2569 หน่วยงานที่เปลี่ยนชื่อหรือย้ายสังกัดหลังปรับโครงสร้างอาจแสดงเป็น "ไม่ระบุฝ่าย" · ไม่แสดงชื่อและรหัสพนักงาน</div></div>
+<div id="kt" hidden></div>
+</section>
+
+<!-- ===== ADMIN ===== -->
+<section id="v-admin" class="view band" hidden>
+<style>
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.agrid .full{grid-column:1/-1}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:var(--sky)}.drop input{max-width:100%;background:transparent;border:0}
+.iss{max-height:260px;overflow:auto;font-size:14px;margin:8px 0 0;padding-inline-start:1.2em}.iss li{margin-bottom:3px}
+.kpi{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}.kpi div{min-width:7em}.kpi b{display:block;font:700 28px Anuphan}.kpi span{font-size:14px;color:var(--mut)}
+pre.q{white-space:pre-wrap;background:var(--sky);border-radius:10px;padding:14px;font:15px/1.6 Sarabun,sans-serif;margin:8px 0}
+@media(max-width:820px){.agrid{grid-template-columns:minmax(0,1fr)}.c8r{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+<div class="wrap"><h2>หน้าผู้ดูแลการประกวด</h2><p class="mut">เห็นเฉพาะเจ้าของเว็บนี้ ข้อมูลทั้งหมดบันทึกจากหน้านี้</p>
+<div class="agrid">
+
+<div class="panel"><h3>1. นำเข้าผลงานจากแบบฟอร์มส่งผลงาน</h3><p class="small mut">ใน Microsoft Forms กด "เปิดใน Excel" หรือ "ดาวน์โหลดสำเนา" แล้วอัปโหลดไฟล์ทั้งไฟล์ได้ทุกครั้ง ผลงานเดิมรักษารหัสเดิมไว้ ผลงานใหม่ได้รหัสใหม่</p>
+<div class="drop"><input type="file" id="i-ent" accept=".xlsx,.xls,.csv" aria-label="ไฟล์คำตอบแบบฟอร์มส่งผลงาน"></div><div id="i-ent-pv"></div></div>
+
+<div class="panel"><h3>2. นำเข้าคะแนนจากแบบฟอร์มให้คะแนน</h3><p class="small mut">อัปโหลดไฟล์ฟอร์ม OPA หรือ LL ได้ทีละไฟล์ ระบบแทนที่คะแนนเดิมของประเภทที่อยู่ในไฟล์ แล้วตรวจรหัสผิด คะแนนเกิน คะแนนซ้ำ ให้คะแนนข้ามสายงาน และให้คะแนนผลงานตนเอง</p>
+<div class="drop"><input type="file" id="i-sc" accept=".xlsx,.xls,.csv" aria-label="ไฟล์คำตอบแบบฟอร์มให้คะแนน"></div><div id="i-sc-pv"></div><div id="i-sc-last" class="small mut" style="margin-top:8px"></div></div>
+
+<div class="panel full"><h3>ภาพรวมจำนวนองค์ความรู้</h3><p class="small mut">นับจากผลงานที่นำเข้าแล้ว แยกตามสายงาน กดที่สายงานเพื่อดูรายสังกัดและฝ่าย</p><div class="kpi" id="o-kpi"></div><div id="o-body"></div></div>
+<div class="panel full"><h3>รายชื่อคณะกรรมการ</h3><p class="small mut">วางรายชื่อบรรทัดละ 1 ท่าน ในรูปแบบ <b>อีเมล, ชื่อ-นามสกุล, สายงาน</b> (คัดลอก 3 คอลัมน์จาก Excel มาวางได้เลย) เมื่อมีรายชื่อแล้ว ระบบนับเฉพาะคะแนนจากอีเมลในรายชื่อนี้ และใช้สายงานตามรายชื่อ ไม่ใช่สายงานที่กรรมการเลือกในฟอร์ม รายชื่อนี้เห็นเฉพาะคุณ</p>
+<textarea id="ro-text" style="min-height:160px" placeholder="director.km@mwa.co.th, ผอ.ฝนอ. ชื่อ นามสกุล, สายงานแผนและพัฒนา"></textarea><div id="ro-pv" class="small" style="margin-top:6px"></div><button type="button" class="btn" id="ro-save" style="margin-top:10px">บันทึกรายชื่อกรรมการ</button><div class="msg" id="ro-msg" role="status"></div></div>
+<div class="panel full"><h3>3. ความคืบหน้าของกรรมการ และอันดับคะแนนสด</h3>
+<div class="filt" style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 12px"><select id="a-rcat" style="flex:1 1 200px;width:auto"><option value="OPA">OPA</option><option value="LL">Lesson Learned</option></select><select id="a-rline" style="flex:1 1 220px;width:auto"></select><button type="button" class="btn g sm" id="a-copy">คัดลอกรายการผลงานของสายงานนี้ (วางใน Excel/อีเมล)</button></div>
+<div class="kpi" id="a-kpi"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>อันดับ</th><th>รหัส</th><th>ผลงาน</th><th>ผู้ส่ง</th><th class="n">คะแนนเฉลี่ย</th><th class="n">กรรมการ</th><th>รางวัล</th><th></th></tr></thead><tbody id="a-rank"></tbody></table></div>
+<h3 style="font-size:17px;margin-top:20px">กรรมการที่ส่งคะแนนในสายงานนี้</h3><div class="scroll"><table class="stack"><thead><tr><th>กรรมการ</th><th class="n">ให้คะแนนแล้ว</th><th>ยังไม่ได้ให้</th></tr></thead><tbody id="a-jud"></tbody></table></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center"><button class="btn" id="a-pub" type="button">ประกาศผลทุกสายงาน</button><button class="btn dz" id="a-unpub" type="button" hidden>ยกเลิกการประกาศผล</button><span class="small mut" id="a-pubinfo"></span></div><div class="msg" id="a-pmsg" role="status"></div></div>
+
+<form class="panel" id="af"><h3>ตั้งค่าการประกวด</h3>
+<label class="f" for="a-title">ชื่อโครงการ</label><input id="a-title" maxlength="160">
+<label class="f" for="a-phase">สถานะ</label><select id="a-phase"><option value="open">เปิดรับผลงาน</option><option value="judging">ปิดรับ / กรรมการพิจารณา</option><option value="announced">ประกาศผลแล้ว</option></select>
+<div class="two" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"><div><label class="f" for="a-open">วันเปิดรับผลงาน</label><input type="date" id="a-open"></div><div><label class="f" for="a-dead">วันปิดรับผลงาน</label><input type="date" id="a-dead"></div><div><label class="f" for="a-jend">พิจารณาเสร็จภายใน</label><input type="date" id="a-jend"></div><div><label class="f" for="a-ann">วันประกาศผล</label><input type="date" id="a-ann"></div></div>
+<label class="f" for="a-fs">ลิงก์แบบฟอร์มส่งผลงาน</label><input id="a-fs" type="url" placeholder="https://forms.office.com/...">
+<label class="f" for="a-fo">ลิงก์แบบฟอร์มให้คะแนน OPA</label><input id="a-fo" type="url" placeholder="https://forms.office.com/...">
+<label class="f" for="a-fl">ลิงก์แบบฟอร์มให้คะแนน Lesson Learned</label><input id="a-fl" type="url" placeholder="https://forms.office.com/...">
+<label class="f" for="a-lines">รายชื่อสายงาน (บรรทัดละ 1 สายงาน ลำดับบรรทัดคือเลขในรหัสผลงาน)</label><textarea id="a-lines" style="min-height:220px"></textarea><div class="hint">ชื่อสายงานในแบบฟอร์มต้องตรงกับรายชื่อนี้</div>
+<button class="btn" style="margin-top:16px">บันทึกการตั้งค่า</button><div class="msg" id="a-msg" role="status"></div></form>
+
+<div class="panel full"><h3>เกณฑ์ข้อ 8 คะแนนพิเศษของแต่ละสายงาน</h3><p class="small mut">กรอกตามที่คณะทำงานย่อยฯ แต่ละสายงานกำหนด ชื่อเกณฑ์ 1 บรรทัด และแนวทางการให้คะแนนบรรทัดละ 1 ช่วง เช่น "8–10 นำไปใช้จริงและมีหลักฐานผลลัพธ์" เกณฑ์จะแสดงในหน้าเงื่อนไขและหน้าสำหรับกรรมการ สายงานที่ยังไม่กรอกจะแสดงว่า "รอสายงานกำหนด"</p>
+<div id="c8-rows" style="display:grid;gap:14px"></div><button type="button" class="btn" id="c8-save" style="margin-top:14px">บันทึกเกณฑ์ข้อ 8</button><div class="msg" id="c8-msg" role="status"></div></div>
+<div class="panel"><h3>คำถามสำหรับสร้างแบบฟอร์ม</h3><p class="small mut">สร้างใน Microsoft Forms ตามนี้ ใช้ข้อความคำถามตามนี้ เพราะระบบใช้ข้อความเหล่านี้จับคอลัมน์ ตั้งค่าฟอร์มเป็น "เฉพาะคนในองค์กร" และ "บันทึกชื่อ" เพื่อให้มีอีเมลผู้ตอบ</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-q="sub">ฟอร์มส่งผลงาน</button><button type="button" class="btn g sm" data-q="OPA">ฟอร์มให้คะแนน OPA</button><button type="button" class="btn g sm" data-q="LL">ฟอร์มให้คะแนน LL</button><button type="button" class="btn g sm" id="q-copy">คัดลอก</button></div><pre class="q" id="q-text"></pre></div>
+</div></div>
+</section>
+</main>
+<footer class="band small mut" style="border-top:1px solid var(--line)"><div class="wrap">ฝ่ายนวัตกรรมองค์กร (ฝนอ.) · โครงการประกวดเพื่อสร้างองค์กรแห่งการเรียนรู้ ประจำปี 2570 · เงื่อนไขและเกณฑ์ตามแผนโครงการ ข้อ 13.1 และ 13.2</div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https:\/\/\S+$/i.test(u||'');
+const pd=s=>{const[y,m,d]=String(s||'').split('-').map(Number);return y&&m&&d?new Date(y,m-1,d):null};
+const td=s=>{const d=pd(s);return d?d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'ยังไม่กำหนด'};
+const baht=n=>Number(n).toLocaleString('th-TH');
+const fdt=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})};
+const CAT={
+ OPA:{n:'OPA',full:'บทความแนวทางปฏิบัติที่เป็นเลิศ',def:'บทความที่ผสานองค์ความรู้ในองค์กรกับการบริหารจัดการที่เป็นแบบอย่างที่ดี สรุปบทเรียน Best Practice แบบเรื่องเล่า แสดงที่มา แนวคิด สภาพแวดล้อม กระบวนการที่นำไปสู่ผลลัพธ์ที่เป็นเลิศ และแนวทางขยายผล',c:[
+ {k:'c1',n:'สรุปบทเรียนวิธีปฏิบัติที่เป็นเลิศ (Executive Summary)',m:10,b:['8–10 ดีเยี่ยม: กระชับ ครอบคลุมบริบท วิธีการ และผลลัพธ์เชิงปริมาณ ชัดเจนสูงสุด','4–7 ดี/พอใช้: สรุปประเด็นหลักได้ แต่ไม่กระชับหรือไม่เน้นผลลัพธ์/ปัจจัยความสำเร็จ','0–3 ปรับปรุง: เนื้อหาน้อยมาก ขาดประเด็นสำคัญ หรือไม่เกี่ยวข้อง']},
+ {k:'c2',n:'สภาพแวดล้อมของบุคคล หน่วยงาน และองค์กร / การวิเคราะห์สภาพปัญหาและปัจจัยส่งเสริมให้เกิดแนวทางปฏิบัติที่เป็นเลิศ',m:10,b:['8–10 ดีเยี่ยม: อธิบายและวิเคราะห์สอดคล้องกับบริบทอย่างชัดเจน','4–7 ดี/พอใช้: อธิบายได้ แต่ความสอดคล้องกับบริบทยังไม่ชัด','0–3 ปรับปรุง: ผิวเผิน หรือไม่เกี่ยวข้องกับองค์ความรู้']},
+ {k:'c3',n:'แนวทางการดำเนินการ (Processes) ขั้นตอน และการนำองค์ความรู้/เทคนิค/เครื่องมือ KM มาใช้',m:15,b:['13–15 ดีเยี่ยม: ขั้นตอนชัดเจน และมีหลักฐานการใช้เครื่องมือ KM (เช่น AAR, Fishbone, Why-Why) อย่างเป็นระบบ','8–12 ดีมาก: ขั้นตอนชัดและประยุกต์ใช้เทคนิค แต่ขาดหลักฐานการใช้เครื่องมือ KM','0–7 พอใช้/ปรับปรุง: ผิวเผิน ไม่มีการใช้เทคนิคหรือเครื่องมือ KM']},
+ {k:'c4',n:'ผลผลิต (Output) และผลลัพธ์ (Outcome) เปรียบเทียบก่อน-หลัง และ/หรือกับหน่วยงานอื่น',m:20,b:['16–20 ดีเยี่ยม: ผลลัพธ์เชิงปริมาณวัดได้จริง เทียบก่อน-หลังชัดเจน ผลกระทบสูง','9–15 ดีมาก/พอใช้: วัดได้และเทียบได้ แต่ผลกระทบไม่สูงหรือข้อมูลสนับสนุนไม่ชัด','0–8 ปรับปรุง: เชิงคุณภาพเท่านั้น หรือไม่เทียบตัวเลขก่อน-หลัง']},
+ {k:'c5',n:'การวิเคราะห์ปัจจัยความสำเร็จ (Key Success Factor)',m:10,b:['8–10 ดีเยี่ยม: เกิดจากการมีส่วนร่วม พัฒนาต่อเนื่องและยั่งยืน','4–7 ดี/พอใช้: มีส่วนร่วม แต่ขาดการวิเคราะห์เชิงลึกสู่ความยั่งยืน','0–3 ปรับปรุง: ไม่มีหรือขาดการวิเคราะห์']},
+ {k:'c6',n:'ข้อเสนอแนะ/ข้อควรระวังในการนำไปใช้ในสายงานหรือข้ามสายงาน',m:5,b:['5 ดีเยี่ยม: ครบถ้วน ประยุกต์ใช้ข้ามสายงานได้ง่าย มีประโยชน์สูงต่อ กปน.','3–4 ดี/พอใช้: ใช้ในสายงานได้ชัด แต่ขยายผลข้ามสายงานได้จำกัด','0–2 ปรับปรุง: ไม่ชัดเจน หรือเฉพาะบุคคล']},
+ {k:'c7',n:'สอดคล้อง/สนับสนุน KM มุ่งเป้าสายงานและเป้าขององค์กร',m:20,b:['16–20 ดีเยี่ยม: สนับสนุน KM มุ่งเป้าของสายงานและเป้าองค์กรอย่างชัดเจน','9–15 ดีมาก: เกี่ยวกับงานหลักของสายงาน แต่ความสอดคล้องกับ KM มุ่งเป้ายังไม่ชัด','0–8 ปรับปรุง: งานประจำที่ไม่สนับสนุน KM มุ่งเป้า']},
+ {k:'c8',n:'คะแนนพิเศษ: เกณฑ์ที่สายงานกำหนดเอง',m:10,b:['ตัวอย่าง: นำไปสู่การปรับปรุงงานหรือนวัตกรรม (แนะนำ)','นำไปสู่ธุรกิจเกี่ยวเนื่องของ กปน. / คุณภาพการนำเสนอและความคิดสร้างสรรค์','ลดความเสี่ยงในการทำงาน / สนับสนุนค่านิยม Adaptability และ Tech & Innovation (QWATER)']}]},
+ LL:{n:'Lesson Learned',full:'บทเรียนที่ต้องทบทวนเพื่อการเรียนรู้',def:'บทความถอดบทเรียนจากปัญหาสำคัญหรือสภาวะวิกฤตที่เคยเกิดขึ้น เพื่อใช้รับมือสถานการณ์ไม่คาดฝันในอนาคต มุ่งที่สาเหตุมากกว่าตัวบุคคล เล่าที่มา สภาพแวดล้อม ปัญหา ผลกระทบ มูลเหตุ สิ่งที่ได้เรียนรู้ และข้อเสนอแนะ',c:[
+ {k:'c1',n:'สรุปบทเรียนที่ต้องทบทวนเพื่อการเรียนรู้ (Executive Summary)',m:10,b:['8–10 ดีเยี่ยม: ครบทั้งที่มา สภาพปัญหา ผลกระทบ ผลการแก้ไข ข้อเสนอแนะ กระชับชัดเจน','4–7 ดี/พอใช้: สรุปได้แต่ไม่กระชับ หรือไม่ครอบคลุมผลกระทบ/ผลการแก้ไข','1–3 ปรับปรุง: เนื้อหาน้อยมาก ขาดประเด็นสำคัญ','0: ไม่มีการสรุป หรือไม่เกี่ยวข้อง']},
+ {k:'c2',n:'สภาพแวดล้อมของบุคคล หน่วยงาน และองค์กร / การวิเคราะห์สภาพปัญหาหรืออุปสรรค',m:10,b:['8–10 ดีเยี่ยม: สอดคล้องบริบทและเหตุการณ์ วิเคราะห์ที่มา/มูลเหตุของปัญหาชัดเจน','4–7 ดี/พอใช้: อธิบายได้ แต่เชื่อมโยงกับปัญหายังไม่ชัด','1–3 ปรับปรุง: บรรยายแต่ไม่วิเคราะห์มูลเหตุ','0: ไม่มีการวิเคราะห์ หรือไม่เกี่ยวข้อง']},
+ {k:'c3',n:'แนวทางการดำเนินการ (Processes) ขั้นตอน และการนำองค์ความรู้/เทคนิค/เครื่องมือ KM มาใช้',m:15,b:['13–15 ดีเยี่ยม: ขั้นตอนชัด มีหลักฐานใช้เครื่องมือ KM (เช่น AAR, Why-Why) อย่างเป็นระบบ','8–12 ดีมาก: ขั้นตอนชัด แต่ขาดหลักฐานการใช้เครื่องมือ KM อย่างเป็นระบบ','1–7 พอใช้/ปรับปรุง: ผิวเผิน ไม่ชัดเจนเรื่องเครื่องมือ KM','0: ไม่ระบุแนวทาง หรือไม่ปรากฏการใช้เครื่องมือ KM']},
+ {k:'c4',n:'ผลกระทบจากปัญหาหรืออุปสรรค',m:5,b:['5 ดีเยี่ยม: ละเอียด วิเคราะห์ปัจจัย และประเมินผลกระทบเชิงปริมาณ/คุณภาพ','3–4 ดี/พอใช้: มีผลกระทบภาพรวม แต่ขาดการวิเคราะห์หรือประเมินที่ชัด','1–2 ปรับปรุง: ขาดข้อมูลสนับสนุน หรือซ้ำกับที่มา','0: ไม่แสดงผลกระทบ']},
+ {k:'c5',n:'ผลลัพธ์ที่เกิดขึ้นจากการแก้ไขปัญหา',m:20,b:['16–20 ดีเยี่ยม: เปลี่ยนแปลงระดับพฤติกรรม/กระบวนการ/องค์กร ชัดเจนและวัดผลได้','9–15 ดีมาก/พอใช้: ผลระยะสั้น หรือไม่เห็นการเปลี่ยนแปลงระดับองค์กรชัดเจน','1–8 ปรับปรุง: ไม่ชัด วัดไม่ได้ หรือเป็นการบรรยายทั่วไป','0: ไม่มีผลลัพธ์ หรือไม่เกี่ยวข้อง']},
+ {k:'c6',n:'ข้อเสนอแนะหรือข้อควรระวังของความสำเร็จหรือความผิดพลาด',m:10,b:['8–10 ดีเยี่ยม: ครบถ้วน ใช้ข้ามสายงานได้ง่าย ช่วยป้องกัน/ลดความเสี่ยงได้สูง','4–7 ดี/พอใช้: ใช้ในสายงานได้ แต่ขยายผลจำกัด หรือไม่เน้นป้องกันความเสี่ยง','1–3 ปรับปรุง: ไม่ชัด หรือเฉพาะบุคคล','0: ไม่มี หรือนำไปใช้ไม่ได้']},
+ {k:'c7',n:'สอดคล้อง/สนับสนุน KM มุ่งเป้าสายงานและเป้าขององค์กร',m:20,b:['16–20 ดีเยี่ยม: สนับสนุน KM มุ่งเป้าของสายงานและเป้าองค์กรอย่างชัดเจน','9–15 ดีมาก: เกี่ยวกับงานหลัก แต่ความสอดคล้องกับ KM มุ่งเป้ายังไม่ชัด','0–8 ปรับปรุง: งานประจำที่ไม่สนับสนุน KM มุ่งเป้า']},
+ {k:'c8',n:'คะแนนพิเศษ: เกณฑ์ที่สายงานกำหนดเอง',m:10,b:['ตัวอย่าง: นำไปสู่การปรับปรุงงานหรือนวัตกรรม (แนะนำ)','นำไปสู่ธุรกิจเกี่ยวเนื่องของ กปน. / คุณภาพการนำเสนอและความคิดสร้างสรรค์','ลดความเสี่ยงในการทำงาน / สนับสนุนค่านิยม Adaptability และ Tech & Innovation (QWATER)']}]}};
+const AW=[{n:'อันดับ 1',p:7000,min:80},{n:'อันดับ 2',p:5000,min:70},{n:'อันดับ 3',p:3000,min:60},{n:'ชมเชย',p:1000,min:50,cnt:5}];
+
+const DEF={title:'โครงการประกวดเพื่อสร้างองค์กรแห่งการเรียนรู้ ประจำปี 2570',phase:'open',open:'',deadline:'',judgeEnd:'',announce:'',lines:['สายงานผู้ว่าการ','สายงานบริหาร','สายงานการเงิน','สายงานบริการด้านตะวันออก','สายงานบริการด้านตะวันตก','สายงานวิศวกรรม','สายงานผลิตน้ำ','สายงานแผนและพัฒนา','สายงานเทคโนโลยีดิจิทัล'],formSubmit:'',formOPA:'',formLL:''};
+const ORG={
+'สายงานผู้ว่าการ':{'ขึ้นตรงผู้ว่าการ':['กองเลขานุการ'],'สำนักคณะกรรมการการประปานครหลวง':['ฝ่ายธรรมาภิบาล','ฝ่ายกิจการคณะกรรมการ กปน.'],'สำนักตรวจสอบ':['ฝ่ายตรวจสอบกระบวนงานหลัก','ฝ่ายพัฒนาและตรวจสอบกระบวนงานสนับสนุน'],'สำนักผู้ว่าการ':['ฝ่ายสื่อสารองค์กร','ฝ่ายบริหารความรับผิดชอบต่อสังคม']},
+'สายงานบริหาร':{'ขึ้นตรงรองผู้ว่าการ (บริหาร)':['กองความปลอดภัย สวัสดิภาพและอาชีวอนามัย'],'ผู้ช่วยผู้ว่าการ (บริหาร)':['ฝ่ายกฎหมาย','ฝ่ายบริการกลาง','ฝ่ายจัดหาและพัสดุ'],'ผู้ช่วยผู้ว่าการ (ทรัพยากรบุคคล)':['ฝ่ายบริหารทรัพยากรบุคคล','ฝ่ายสวัสดิการและกิจการสัมพันธ์','ฝ่ายพัฒนาทรัพยากรบุคคล']},
+'สายงานการเงิน':{'ผู้ช่วยผู้ว่าการ (บัญชี)':['ฝ่ายงบประมาณ','ฝ่ายบัญชี'],'ผู้ช่วยผู้ว่าการ (การเงิน)':['ฝ่ายการเงิน','ฝ่ายตรวจจ่าย']},
+'สายงานบริการด้านตะวันออก':{'ผู้ช่วยผู้ว่าการ (บริการ 1)':['สำนักงานประปาสาขาสุขุมวิท','สำนักงานประปาสาขาพระโขนง','สำนักงานประปาสาขาสมุทรปราการ','สำนักงานประปาสาขาทุ่งมหาเมฆ'],'ผู้ช่วยผู้ว่าการ (บริการ 2)':['สำนักงานประปาสาขาแม้นศรี','สำนักงานประปาสาขาพญาไท','สำนักงานประปาสาขาลาดพร้าว','ฝ่ายการตลาดและลูกค้าสัมพันธ์'],'ผู้ช่วยผู้ว่าการ (บริการ 3)':['สำนักงานประปาสาขาประชาชื่น','สำนักงานประปาสาขาบางเขน','สำนักงานประปาสาขามีนบุรี','สำนักงานประปาสาขาสุวรรณภูมิ']},
+'สายงานบริการด้านตะวันตก':{'ผู้ช่วยผู้ว่าการ (บริการ 4)':['สำนักงานประปาสาขาบางกอกน้อย','สำนักงานประปาสาขาตากสิน','สำนักงานประปาสาขาภาษีเจริญ','สำนักงานประปาสาขาสุขสวัสดิ์'],'ผู้ช่วยผู้ว่าการ (บริการ 5)':['สำนักงานประปาสาขานนทบุรี','สำนักงานประปาสาขาบางบัวทอง','สำนักงานประปาสาขามหาสวัสดิ์','ฝ่ายสนับสนุนงานบริการ'],'ผู้ช่วยผู้ว่าการ (บริการ)':['ฝ่ายมาตรวัดน้ำ','ฝ่ายบริหารจัดการน้ำสูญเสีย'],'ผู้ช่วยผู้ว่าการ (ระบบส่งและจ่ายน้ำ)':['ฝ่ายสถานีสูบจ่ายน้ำ','ฝ่ายควบคุมการส่งและจ่ายน้ำ']},
+'สายงานวิศวกรรม':{'ผู้ช่วยผู้ว่าการ (วิศวกรรม)':['ฝ่ายออกแบบระบบจ่ายน้ำ','ฝ่ายออกแบบระบบผลิต ส่งน้ำและงานโยธา','ฝ่ายมาตรฐานวิศวกรรมและสารสนเทศภูมิศาสตร์'],'ผู้ช่วยผู้ว่าการ (ก่อสร้าง)':['ฝ่ายก่อสร้างระบบผลิตส่งน้ำและงานโยธา','ฝ่ายก่อสร้างระบบจ่ายน้ำ 1','ฝ่ายก่อสร้างระบบจ่ายน้ำ 2'],'ผู้ช่วยผู้ว่าการ (สำนักบริหารโครงการ)':['ฝ่ายบริหารโครงการ','ฝ่ายโครงการปรับปรุงกิจการประปาแผนหลัก']},
+'สายงานผลิตน้ำ':{'ขึ้นตรงรองผู้ว่าการ (ผลิตน้ำ)':['ฝ่ายวางแผนและวิศวกรรมระบบผลิต'],'ผู้ช่วยผู้ว่าการ (แหล่งน้ำและคุณภาพน้ำ)':['ฝ่ายทรัพยากรน้ำและสิ่งแวดล้อม','ฝ่ายระบบส่งน้ำดิบ','ฝ่ายคุณภาพน้ำ'],'ผู้ช่วยผู้ว่าการ (ระบบผลิตน้ำ)':['ฝ่ายโรงงานผลิตน้ำบางเขน','ฝ่ายโรงงานผลิตน้ำสามเสนและธนบุรี','ฝ่ายโรงงานผลิตน้ำมหาสวัสดิ์'],'ผู้ช่วยผู้ว่าการ (บำรุงรักษา)':['ฝ่ายบำรุงรักษาระบบไฟฟ้า','ฝ่ายบำรุงรักษาระบบเครื่องกลและโยธา','ฝ่ายบำรุงรักษาระบบอัตโนมัติและเครื่องวัด']},
+'สายงานแผนและพัฒนา':{'ผู้ช่วยผู้ว่าการ (แผนและพัฒนา)':['ฝ่ายนโยบายและยุทธศาสตร์','ฝ่ายบริหารความเสี่ยงองค์กร'],'ผู้ช่วยผู้ว่าการ (ธุรกิจ)':['ฝ่ายนวัตกรรมองค์กร','ฝ่ายพัฒนาธุรกิจ']},
+'สายงานเทคโนโลยีดิจิทัล':{'ผู้ช่วยผู้ว่าการ (เทคโนโลยีดิจิทัล)':['ฝ่ายพัฒนาระบบงานดิจิทัล','ฝ่ายโครงสร้างพื้นฐานเทคโนโลยีดิจิทัล','ฝ่ายยุทธศาสตร์และนวัตกรรมดิจิทัล']}};
+for(const l in ORG)for(const s in ORG[l])if(s.startsWith('ผู้ช่วยผู้ว่าการ'))ORG[l][s].push('กองเลขานุการ');
+const SANGS=l=>Object.keys(ORG[l]||{});const FAIS=(l,s)=>s?(ORG[l]?.[s]||[]):Object.values(ORG[l]||{}).flat();
+const findFai=(l,v,sv)=>{v=norm(v);if(!v)return null;sv=norm(sv);if(sv)for(const[s,fs]of Object.entries(ORG[l]||{}))if(norm(s)===sv&&fs.some(f=>norm(f)===v))return{s,f:fs.find(f=>norm(f)===v)};for(const[s,fs]of Object.entries(ORG[l]||{}))for(const f of fs)if(norm(f)===v)return{s,f};return null};
+const findFaiAny=v=>{for(const l of Object.keys(ORG)){const x=findFai(l,v);if(x)return{...x,l}}return null};
+const PH={open:'เปิดรับผลงาน',judging:'กรรมการพิจารณา',announced:'ประกาศผลแล้ว'};
+let RO=[],roDirty=false,C={...DEF},E=[],ENTDOCS=[],SC={OPA:null,LL:null},R=null,admin=false,db=null,U=null,loaded=false;
+const st=$('#status');const note=(t,bad)=>{st.textContent=t;st.hidden=!t;st.classList.toggle('bad',!!bad)};
+const who=e=>e.type==='team'&&e.team?'ทีม '+e.team:(e.name||'ไม่ระบุชื่อ');
+const L=()=>Array.isArray(C.lines)?C.lines:[];
+const subOpen=()=>{if(C.phase!=='open')return false;const d=pd(C.deadline);if(!d)return true;d.setHours(23,59,59);return Date.now()<=d.getTime()};
+const lineOpts=(sel,all)=>(all?`<option value="">${esc(all)}</option>`:'')+L().map(l=>`<option${l===sel?' selected':''}>${esc(l)}</option>`).join('');
+const errTxt=e=>e?.code==='invalid_argument'?'บันทึกไม่ได้: ข้อมูลไม่ถูกต้องหรือไม่มีสิทธิ์บันทึก':e?.code==='quota_exceeded'?'พื้นที่เก็บข้อมูลเต็ม':'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง';
+const flash=(el,t,ok)=>{el.textContent=t;el.className='msg '+(ok?'good':'bad')};
+const norm=s=>String(s||'').toLowerCase().replace(/^(นาย|นางสาว|นาง|น\.ส\.|ดร\.|mr\.?|mrs\.?|ms\.?)\s*/,'').replace(/\s+/g,'');
+
+/* ---------- routing ---------- */
+const VIEWS=['home','submit','entries','judge','results','km2569','admin'];
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='home';if(h==='admin'&&!admin)h=loaded?'home':h;for(const v of VIEWS)$('#v-'+v).hidden=v!==h;document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false'))}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* ---------- home ---------- */
+let hc='OPA';
+const C8=l=>{const x=(C.c8&&typeof C.c8==='object')?C.c8[l]:null;return x&&x.n?{n:String(x.n),b:Array.isArray(x.b)?x.b.map(String):[]}:null};
+function rHome(){
+ $('#h-title').textContent=C.title||DEF.title;$('#h-phase').textContent=PH[C.phase]||'';
+ const d=pd(C.deadline);if(C.phase==='open'){if(d){d.setHours(23,59,59);$('#h-left').textContent=subOpen()?Math.max(0,Math.ceil((d-Date.now())/864e5)):'0';$('#h-leftlab').textContent=subOpen()?'วันก่อนปิดรับ ('+td(C.deadline)+')':'ปิดรับผลงานแล้ว'}else{$('#h-left').textContent='–';$('#h-leftlab').textContent='วันปิดรับยังไม่กำหนด'}}else{$('#h-left').textContent='ปิด';$('#h-leftlab').textContent='ปิดรับผลงานแล้ว'}
+ $('#h-opa').textContent=E.filter(e=>e.cat==='OPA').length;$('#h-ll').textContent=E.filter(e=>e.cat==='LL').length;
+ const now=C.phase==='announced'?3:C.phase==='judging'?2:subOpen()?(pd(C.open)&&Date.now()<pd(C.open)?-1:0):1;
+ const steps=[['เปิดรับผลงาน',C.open],['ปิดรับผลงาน',C.deadline],['กรรมการพิจารณาเสร็จ',C.judgeEnd],['ประกาศผล',C.announce]];
+ $('#h-tl').innerHTML=steps.map((s,i)=>`<li class="${i<now?'done':i===now?'now':''}"><div class="d">${esc(td(s[1]))}</div><div class="s">${s[0]}</div>${i===now?'<span class="tag">ขณะนี้</span>':''}</li>`).join('');
+ $('#h-sample').hidden=true;
+ $('#h-cats').innerHTML=Object.entries(CAT).map(([k,c])=>`<article class="panel cat"><div class="code">${k==='OPA'?'13.1':'13.2'} · ${esc(k)}</div><h3>${esc(c.n)}: ${esc(c.full)}</h3><p class="mut" style="margin:0">${esc(c.def)}</p><ul class="ladder">${AW.map(a=>`<li><b>${a.n}${a.cnt?' ('+a.cnt+')':''}</b><span class="small">${a.cnt?'อันดับ 4–8 และ':''} คะแนนไม่ต่ำกว่า ${a.min}</span><span class="p">${baht(a.p)} บาท</span></li>`).join('')}</ul><p class="small mut" style="margin:10px 0 0">ต่อสายงาน รวม 9 สายงาน 180,000 บาท</p></article>`).join('');
+ $('#h-ctab').innerHTML=Object.keys(CAT).map(k=>`<button type="button" role="tab" class="btn sm ${k===hc?'':'g'}" aria-selected="${k===hc}" data-hc="${k}">${esc(CAT[k].n)}</button>`).join('');
+ $('#h-crit').innerHTML=CAT[hc].c.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.n)}</td><td class="n"><b>${c.m}</b></td></tr>`).join('')+`<tr><td></td><td><b>รวม</b></td><td class="n"><b>100</b></td></tr>`;
+ $('#h-c8').innerHTML=L().map(l=>{const x=C8(l);return`<tr><td>${esc(l)}</td><td>${x?`<b>${esc(x.n)}</b>${x.b.length?`<div class="small mut">${x.b.map(esc).join(' · ')}</div>`:''}`:'<span class="mut">รอสายงานกำหนด</span>'}</td></tr>`}).join('');
+}
+$('#h-ctab').addEventListener('click',e=>{const b=e.target.closest('[data-hc]');if(b){hc=b.dataset.hc;rHome()}});
+
+/* ---------- submit / judge pages ---------- */
+function rSub(){$('#s-state').textContent=subOpen()?(C.deadline?'เปิดรับถึง '+td(C.deadline):'เปิดรับผลงาน'):'ปิดรับผลงานแล้ว';
+ $('#s-go').innerHTML=!subOpen()?'<p class="msg bad">ขณะนี้ไม่เปิดรับผลงาน</p>':okUrl(C.formSubmit)?`<a class="btn" href="${esc(C.formSubmit)}" target="_blank" rel="noopener">เปิดแบบฟอร์มส่งผลงาน ↗</a>`:'<p class="mut">ผู้ดูแลยังไม่ได้ใส่ลิงก์แบบฟอร์ม</p>'}
+let jc='OPA';
+function rJudge(){$('#j-go').innerHTML=['OPA','LL'].map(k=>{const u=k==='OPA'?C.formOPA:C.formLL;return okUrl(u)?`<a class="btn${k==='LL'?' g':''}" href="${esc(u)}" target="_blank" rel="noopener">ฟอร์มให้คะแนน ${esc(CAT[k].n)} ↗</a>`:`<span class="small mut">ฟอร์มให้คะแนน ${esc(CAT[k].n)}: ผู้ดูแลยังไม่ได้ใส่ลิงก์</span>`}).join('');
+ $('#j-tab').innerHTML=Object.keys(CAT).map(k=>`<button type="button" class="btn sm ${k===jc?'':'g'}" data-jc="${k}">${esc(CAT[k].n)}</button>`).join('');
+ const jl=$('#j-line').value;$('#j-line').innerHTML=lineOpts(jl,'เลือกสายงานของท่าน เพื่อดูเกณฑ์ข้อ 8');const x8=C8($('#j-line').value);
+ $('#j-crit').innerHTML=CAT[jc].c.map(c0=>{const c=c0.k==='c8'&&x8?{...c0,n:'คะแนนพิเศษ: '+x8.n,b:x8.b.length?x8.b:['เกณฑ์ของ'+$('#j-line').value]}:c0.k==='c8'&&$('#j-line').value?{...c0,b:['สายงานนี้ยังไม่ได้กำหนดเกณฑ์ข้อ 8 ในระบบ']}:c0;return c}).map(c=>`<li><b>${esc(c.n)}</b> <span class="mut nw">(เต็ม ${c.m})</span><ul>${c.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}
+$('#j-line').addEventListener('change',rJudge);
+$('#j-tab').addEventListener('click',e=>{const b=e.target.closest('[data-jc]');if(b){jc=b.dataset.jc;rJudge()}});
+
+/* ---------- entries ---------- */
+function rEntries(){const q=$('#e-q').value.trim().toLowerCase(),c=$('#e-cat').value,lv=$('#e-line').value;$('#e-line').innerHTML=lineOpts(lv,'ทุกสายงาน');const l=$('#e-line').value,fv=$('#e-fai').value;$('#e-fai').disabled=!l;$('#e-fai').innerHTML='<option value="">'+(l?'ทุกสังกัด/ฝ่ายใน'+esc(l.replace('สายงาน','สายงาน')):'เลือกสายงานก่อน')+'</option>'+(l?SANGS(l).map(s=>`<optgroup label="${esc(s)}">${ORG[l][s].map(f=>`<option value="${esc(s+'|'+f)}"${s+'|'+f===fv?' selected':''}>${esc(f)}</option>`).join('')}</optgroup>`).join(''):'');const fa=$('#e-fai').value;
+ const list=E.filter(e=>(!c||e.cat===c)&&(!l||e.line===l)&&(!fa||e.sang+'|'+e.fai===fa)&&(!q||[e.code,e.title,e.team,e.name,...(e.members||[])].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.code.localeCompare(b.code,'en',{numeric:true}));
+ $('#e-sum').textContent=!db?'ลงชื่อเข้าใช้ Claude เพื่อดูรายการผลงาน':`ทั้งหมด ${E.length} ผลงาน · OPA ${E.filter(e=>e.cat==='OPA').length} · Lesson Learned ${E.filter(e=>e.cat==='LL').length}`;
+ $('#e-list').innerHTML=list.length?`<div class="scroll"><table class="stack" id="e-tbl"><thead><tr><th>รหัส</th><th>ผลงาน</th><th>ผู้ส่ง</th><th>สายงาน</th><th>ลิงก์</th></tr></thead><tbody>${list.map(e=>`<tr><td><span class="code">${esc(e.code)}</span></td><td><b>${esc(e.title)}</b>${e.summary?`<div class="small mut">${esc(e.summary.length>160?e.summary.slice(0,160)+'…':e.summary)}</div>`:''}</td><td>${esc(who(e))}<div class="small mut">${esc([e.name&&e.type==='team'?e.name:'',...(e.members||[])].filter(Boolean).join(', '))}</div></td><td class="small">${esc(e.line)}${e.fai?`<div class="mut">${esc(e.sang)} › ${esc(e.fai)}</div>`:''}</td><td>${okUrl(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener" class="nw">เปิดอ่าน ↗</a>`:'<span class="small mut">ไม่มีลิงก์</span>'}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${E.length?'ไม่พบผลงานที่ตรงกับการค้นหา':'ยังไม่มีผลงานในระบบ'}</div>`}
+['e-q','e-cat','e-line','e-fai'].forEach(id=>$('#'+id).addEventListener('input',rEntries));
+
+/* ---------- scoring ---------- */
+const rowsOf=cat=>SC[cat]?.rows||[];
+function rank(cat,line){const rows=rowsOf(cat);const list=E.filter(e=>e.cat===cat&&e.line===line).map(e=>{const rs=rows.filter(r=>r.code===e.code);return{e,code:e.code,title:e.title,who:who(e),n:rs.length,avg:rs.length?rs.reduce((a,r)=>a+r.t,0)/rs.length:null}}).sort((a,b)=>(b.avg??-1)-(a.avg??-1)||a.code.localeCompare(b.code,'en',{numeric:true}));
+ let i=0;for(const r of list){if(r.avg==null){r.rank=null;continue}r.rank=++i;const a=i<=3?AW[i-1]:i<=8?AW[3]:null;r.award=a&&r.avg>=a.min?a:null;r.miss=a&&!r.award?a:null}return list}
+
+/* ---------- results ---------- */
+let rc='OPA',rl='';
+function rResults(){const b=$('#r-body');
+ if(!R){b.innerHTML=`<div class="empty">ยังไม่ประกาศผล${C.announce?' · กำหนดประกาศผล '+esc(td(C.announce)):''}${!db?'<br><span class="small">ลงชื่อเข้าใช้ Claude เพื่อดูผลเมื่อประกาศแล้ว</span>':''}</div>`;return}
+ const lines=[...new Set((R.groups||[]).map(g=>g.line))];if(!lines.includes(rl))rl=((R.groups||[]).find(g=>g.cat===rc&&g.rows?.length)?.line)||lines[0]||'';
+ const rows=((R.groups||[]).find(x=>x.cat===rc&&x.line===rl)?.rows)||[];
+ const top=[2,1,3].map(k=>rows.find(r=>r.rank===k&&r.award&&r.award!=='ชมเชย'));
+ b.innerHTML=`<p class="mut">ประกาศเมื่อ ${esc(fdt(R.at))}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><span style="display:flex;gap:6px">${Object.keys(CAT).map(k=>`<button type="button" class="btn sm ${k===rc?'':'g'}" data-rc="${k}">${esc(CAT[k].n)}</button>`).join('')}</span><select id="r-line" style="flex:1 1 220px;width:auto" aria-label="สายงาน">${lines.map(l=>`<option${l===rl?' selected':''}>${esc(l)}</option>`).join('')}</select></div>
+ ${rows.some(r=>r.award)?`<div class="podium">${top.map((r,i)=>r?`<div class="pod p${[2,1,3][i]}"><div class="r">${esc(r.award)}</div><div class="t">${esc(r.title)}</div><div class="small mut">${esc(r.who)} · ${esc(r.code)}</div><div class="sc">${Number(r.avg).toFixed(2)}</div></div>`:'<div></div>').join('')}</div>
+ <div class="scroll"><table class="stack"><thead><tr><th>รางวัล</th><th>รหัส</th><th>ผลงาน</th><th>ผู้ส่ง</th><th class="n">คะแนนเฉลี่ย</th><th class="n">เงินรางวัล</th></tr></thead><tbody>${rows.filter(r=>r.award).map(r=>`<tr><td><span class="pill gold">${esc(r.award)}</span></td><td class="nw">${esc(r.code)}</td><td>${esc(r.title)}</td><td>${esc(r.who)}</td><td class="n">${Number(r.avg).toFixed(2)}</td><td class="n">${baht(Number(r.prize)||0)} บาท</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty" style="margin-top:16px">ไม่มีผลงานที่ได้รับรางวัลในประเภทและสายงานนี้</div>'}`}
+$('#r-body').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(b){rc=b.dataset.rc;rResults()}});
+$('#r-body').addEventListener('change',e=>{if(e.target.id==='r-line'){rl=e.target.value;rResults()}});
+
+/* ---------- file parsing ---------- */
+let xlsxP=null;
+const loadX=()=>window.XLSX?Promise.resolve(window.XLSX):xlsxP||=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=()=>{xlsxP=null;rej(new Error('load'))};document.head.appendChild(s)});
+async function readTable(file){const X=await loadX();const wb=X.read(await file.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];const a=X.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});const head=(a[0]||[]).map(h=>String(h).trim());return{head,rows:a.slice(1).filter(r=>r.some(v=>String(v).trim()))}}
+const col=(head,...keys)=>{for(const k of keys){const i=head.findIndex(h=>typeof k==='string'?h.includes(k):k.test(h));if(i>=0)return i}return -1};
+const cell=(r,i)=>i<0?'':String(r[i]??'').trim();
+function matchLine(v){v=String(v||'').trim();if(!v)return'';const ls=L();return ls.find(l=>l===v)||ls.find(l=>norm(l)===norm(v))||ls.find(l=>norm(v).includes(norm(l).replace('สายงาน','')))||''}
+const catOf=v=>/lesson|^ll\b|บทเรียน/i.test(v)?'LL':/opa|แนวทางปฏิบัติ/i.test(v)?'OPA':'';
+const issList=a=>a.length?`<ul class="iss">${a.slice(0,200).map(x=>`<li>${esc(x)}</li>`).join('')}${a.length>200?`<li>…และอีก ${a.length-200} รายการ</li>`:''}</ul>`:'';
+
+/* ----- import entries ----- */
+let pendEnt=null;
+$('#i-ent').addEventListener('change',async ev=>{const f=ev.target.files[0],pv=$('#i-ent-pv');pendEnt=null;if(!f)return;pv.innerHTML='<p class="mut">กำลังอ่านไฟล์…</p>';
+ try{const{head,rows}=await readTable(f);const c={cat:col(head,'ประเภทผลงาน','ประเภท'),line:col(head,'สายงาน'),typ:col(head,'รูปแบบการส่ง','รูปแบบ'),name:col(head,'ชื่อ-นามสกุล','ชื่อ - นามสกุล'),unit:col(head,'ตำแหน่ง','หน่วยงาน'),sangs:head.map((h,i)=>h.includes('สังกัด')?i:-1).filter(i=>i>=0),fais:head.map((h,i)=>/^ฝ่าย|ฝ่าย\s*\/|สำนักงานประปาสาขา/.test(h)?i:-1).filter(i=>i>=0),team:col(head,'ชื่อทีม'),mem:col(head,'รายชื่อสมาชิก','สมาชิก'),title:col(head,'ชื่อผลงาน'),url:col(head,'ลิงก์','link','URL'),sum:col(head,'สรุปผลงาน','สรุป'),mail:col(head,/^(email|อีเมล)$/i,/อีเมล|email/i),time:col(head,/completion|เสร็จสมบูรณ์/i)};
+  const need={cat:'ประเภทผลงาน',line:'สายงาน',name:'ชื่อ-นามสกุล',title:'ชื่อผลงาน',url:'ลิงก์'};const miss=Object.entries(need).filter(([k])=>c[k]<0).map(([,v])=>v);
+  if(miss.length){pv.innerHTML=`<p class="msg bad">ไม่พบคอลัมน์: ${esc(miss.join(', '))} ตรวจว่าข้อความคำถามในแบบฟอร์มตรงกับที่กำหนด</p>`;return}
+  const iss=[],latest=new Map();
+  rows.forEach((r,i)=>{const n=i+2,cat=catOf(cell(r,c.cat)),line=matchLine(cell(r,c.line)),name=cell(r,c.name),title=cell(r,c.title),url=cell(r,c.url),mail=cell(r,c.mail).toLowerCase();
+   if(!cat)return iss.push(`แถว ${n}: ไม่ทราบประเภทผลงาน "${cell(r,c.cat)}"`);if(!line)return iss.push(`แถว ${n}: สายงาน "${cell(r,c.line)}" ไม่ตรงกับรายชื่อสายงาน`);if(!name||!title)return iss.push(`แถว ${n}: ไม่มีชื่อผู้ส่งหรือชื่อผลงาน`);
+   if(!okUrl(url))iss.push(`แถว ${n}: ลิงก์ไม่ขึ้นต้นด้วย https:// (นำเข้าแต่ไม่แสดงลิงก์)`);
+   const key=(mail||norm(name))+'|'+cat;if(latest.has(key))iss.push(`แถว ${n}: ${name} ส่ง ${cat} ซ้ำ ใช้คำตอบล่าสุด`);
+   const fRaw=c.fais.map(i=>cell(r,i)).find(Boolean)||'',sRaw=c.sangs.map(i=>cell(r,i)).find(Boolean)||'';let org=findFai(line,fRaw,sRaw);
+   if(fRaw&&!org){const o=findFaiAny(fRaw);iss.push(o?`แถว ${n}: ${name} เลือก ${fRaw} ซึ่งอยู่${o.l} ไม่ใช่${line} (นำเข้าโดยไม่ระบุฝ่าย)`:`แถว ${n}: ไม่รู้จักฝ่าย "${fRaw}" (นำเข้าโดยไม่ระบุฝ่าย)`)}
+   else if(!fRaw&&(c.fais.length))iss.push(`แถว ${n}: ${name} ไม่ได้เลือกฝ่าย`);
+   if(org&&sRaw&&norm(sRaw)!==norm(org.s))iss.push(`แถว ${n}: สังกัด "${sRaw}" ไม่ตรงกับ${org.f} ใช้สังกัด ${org.s}`);
+   const isTeam=/ทีม|team/i.test(cell(r,c.typ));
+   latest.set(key,{key,cat,line,type:isTeam?'team':'single',team:isTeam?cell(r,c.team).slice(0,120):'',name:name.slice(0,120),unit:cell(r,c.unit).slice(0,160),sang:org?.s||'',fai:org?.f||'',members:isTeam?cell(r,c.mem).split(/\r?\n|,|;/).map(s=>s.trim()).filter(Boolean).slice(0,15).map(s=>s.slice(0,160)):[],title:title.slice(0,250),url:url.slice(0,600),summary:cell(r,c.sum).slice(0,800),email:mail,at:cell(r,c.time)})});
+  const old=new Map(E.map(e=>[e.key,e]));let add=0,upd=0,moved=[];const out=E.map(e=>({...e}));const idx=new Map(out.map((e,i)=>[e.key,i]));
+  const seq={};for(const e of out){const m=e.code.match(/^(\w+)-(\d+)-(\d+)$/);if(m){const k=m[1]+'-'+m[2];seq[k]=Math.max(seq[k]||0,+m[3])}}
+  for(const x of latest.values()){if(old.has(x.key)){const o=old.get(x.key);if(o.line!==x.line)moved.push(`${o.code}: ย้ายสายงานเป็น ${x.line} (รหัสเดิมยังใช้ต่อ)`);out[idx.get(x.key)]={...x,code:o.code};upd++}else{const k=x.cat+'-'+(L().indexOf(x.line)+1);seq[k]=(seq[k]||0)+1;out.push({...x,code:k+'-'+String(seq[k]).padStart(2,'0')});add++}}
+  pendEnt=out;pv.innerHTML=`<div class="kpi"><div><b>${rows.length}</b><span>แถวในไฟล์</span></div><div><b>${add}</b><span>ผลงานใหม่</span></div><div><b>${upd}</b><span>อัปเดตของเดิม</span></div><div><b>${out.length}</b><span>รวมหลังนำเข้า</span></div></div>${issList([...iss,...moved])}<button type="button" class="btn" id="i-ent-ok" style="margin-top:12px">ยืนยันนำเข้า</button><div class="msg" id="i-ent-msg" role="status"></div>`}
+ catch(e){pv.innerHTML='<p class="msg bad">อ่านไฟล์ไม่ได้ ใช้ไฟล์ .xlsx หรือ .csv ที่ดาวน์โหลดจาก Microsoft Forms</p>'}});
+$('#i-ent-pv').addEventListener('click',async e=>{if(e.target.id!=='i-ent-ok'||!pendEnt)return;const m=$('#i-ent-msg');e.target.disabled=true;
+ try{const n=Math.ceil(pendEnt.length/40);for(let i=0;i<n;i++)await db.doc('entries/p'+i).set({items:pendEnt.slice(i*40,i*40+40)});for(const d of ENTDOCS)if(+d.slice(1)>=n)await db.doc('entries/'+d).delete();flash(m,`นำเข้าแล้ว ${pendEnt.length} ผลงาน`,true);pendEnt=null;$('#i-ent').value=''}catch(er){flash(m,errTxt(er));e.target.disabled=false}});
+
+/* ----- import scores ----- */
+let pendSc=null;
+$('#i-sc').addEventListener('change',async ev=>{const f=ev.target.files[0],pv=$('#i-sc-pv');pendSc=null;if(!f)return;pv.innerHTML='<p class="mut">กำลังอ่านไฟล์…</p>';
+ try{const{head,rows}=await readTable(f);const c={name:col(head,'ชื่อ-นามสกุล','ชื่อ - นามสกุล','กรรมการ'),line:col(head,'สายงาน'),code:col(head,'รหัสผลงาน','รหัส'),cm:col(head,'ความเห็น'),mail:col(head,/^(email|อีเมล)$/i,/อีเมล|email/i)};
+  const sc=[];head.forEach((h,i)=>{const m=h.match(/ข้อ\s*([1-8])(?!\d)/);if(m)sc.push({i,k:+m[1],tag:/opa/i.test(h)?'OPA':/\bll\b|lesson/i.test(h)?'LL':''})});
+  if(c.code<0||c.name<0||sc.length<8){pv.innerHTML=`<p class="msg bad">ไม่พบคอลัมน์ที่จำเป็น (ชื่อ-นามสกุล กรรมการ, รหัสผลงาน, ข้อ 1–8) ตรวจข้อความคำถามในแบบฟอร์ม</p>`;return}
+  const byCode=new Map(E.map(e=>[e.code.toUpperCase(),e])),iss=[],keep=new Map(),cats=new Set();
+  rows.forEach((r,i)=>{const n=i+2;let jn=cell(r,c.name);const jm=cell(r,c.mail).toLowerCase(),code=cell(r,c.code).toUpperCase().replace(/\s+/g,'').replace(/–|—/g,'-'),e=byCode.get(code);
+   if(!e)return iss.push(`แถว ${n}: ${jn||'ไม่ระบุชื่อ'} ใส่รหัส "${cell(r,c.code)}" ไม่ตรงกับผลงานใด`);
+   cats.add(e.cat);let jl=matchLine(cell(r,c.line));
+   if(RO.length){const rj=(jm&&RO.find(x=>x.email===jm))||(!jm&&RO.find(x=>norm(x.name)===norm(jn)));if(!rj)return iss.push(`แถว ${n}: ${jn||jm} ไม่อยู่ในรายชื่อกรรมการ ไม่นับ`);jl=rj.line||jl;jn=rj.name||jn}
+   if(jl&&jl!==e.line)return iss.push(`แถว ${n}: ${jn} (${jl}) ให้คะแนน ${e.code} ซึ่งอยู่${e.line} ไม่นับ`);
+   const jk=jm||norm(jn);if(!jk)return iss.push(`แถว ${n}: ไม่มีชื่อกรรมการ`);
+   if((jm&&jm===e.email)||[e.name,...(e.members||[])].some(x=>norm(x)&&norm(x).startsWith(norm(jn))&&norm(jn).length>3))return iss.push(`แถว ${n}: ${jn} ให้คะแนนผลงานที่ตนเองส่ง/เป็นสมาชิก (${e.code}) ไม่นับ`);
+   const cols=sc.some(s=>s.tag===e.cat)?sc.filter(s=>s.tag===e.cat):sc.filter(s=>!s.tag);const v=[];let bad='';
+   for(const cr of CAT[e.cat].c){const k=+cr.k.slice(1),s=cols.find(x=>x.k===k);const raw=s?cell(r,s.i):'';const num=Number(raw);if(raw===''||isNaN(num)){bad=`ไม่ได้กรอกข้อ ${k}`;break}if(num<0||num>cr.m){bad=`ข้อ ${k} ได้ ${num} เกินช่วง 0–${cr.m}`;break}v.push(num)}
+   if(bad)return iss.push(`แถว ${n}: ${jn} ผลงาน ${e.code} ${bad} ไม่นับ`);
+   const id=jk+'|'+e.code;if(keep.has(id))iss.push(`แถว ${n}: ${jn} ส่งคะแนน ${e.code} ซ้ำ ใช้คำตอบล่าสุด`);
+   keep.set(id,{j:jk,jn:jn.slice(0,120),jl:jl||e.line,code:e.code,c:v,t:v.reduce((a,b)=>a+b,0),cm:cell(r,c.cm).slice(0,500)})});
+  const out={};for(const k of cats)out[k]=[...keep.values()].filter(x=>byCode.get(x.code).cat===k);
+  pendSc={out,iss};if(!RO.length)iss.unshift('ยังไม่ได้บันทึกรายชื่อคณะกรรมการ ระบบจึงนับคะแนนจากทุกคนที่ส่งฟอร์ม');pv.innerHTML=`<div class="kpi"><div><b>${rows.length}</b><span>แถวในไฟล์</span></div><div><b>${keep.size}</b><span>คะแนนที่นับ</span></div><div><b>${iss.filter(x=>x.includes('ไม่นับ')||x.includes('ไม่ตรง')).length}</b><span>แถวที่ไม่นับ</span></div><div><b>${[...cats].join(', ')||'–'}</b><span>ประเภทที่จะแทนที่</span></div></div>${issList(iss)}${cats.size?'<button type="button" class="btn" id="i-sc-ok" style="margin-top:12px">ยืนยันนำเข้าคะแนน</button>':''}<div class="msg" id="i-sc-msg" role="status"></div>`}
+ catch(e){pv.innerHTML='<p class="msg bad">อ่านไฟล์ไม่ได้ ใช้ไฟล์ .xlsx หรือ .csv ที่ดาวน์โหลดจาก Microsoft Forms</p>'}});
+$('#i-sc-pv').addEventListener('click',async e=>{if(e.target.id!=='i-sc-ok'||!pendSc)return;const m=$('#i-sc-msg');e.target.disabled=true;
+ try{for(const[k,rows]of Object.entries(pendSc.out))await db.doc('scores/'+k).set({rows,issues:pendSc.iss.slice(0,300),at:new Date().toISOString()});flash(m,'นำเข้าคะแนนแล้ว',true);pendSc=null;$('#i-sc').value=''}catch(er){flash(m,errTxt(er));e.target.disabled=false}});
+
+/* ---------- roster ---------- */
+function parseRO(t){const out=[],bad=[];t.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).forEach((s,i)=>{const p=s.split(/\t|,|;/).map(x=>x.trim()).filter(Boolean);const email=(p.find(x=>/@/.test(x))||'').toLowerCase();let line='';const rest=[];for(const x of p){if(x.toLowerCase()===email)continue;const m=matchLine(x);if(!line&&m&&/สายงาน|^[ก-๙ ]+$/.test(x)&&L().includes(m)&&(x.includes('สายงาน')||norm(x)===norm(m)))line=m;else rest.push(x)}
+ if(!email)bad.push(`บรรทัด ${i+1}: ไม่พบอีเมล`);else if(!line)bad.push(`บรรทัด ${i+1}: ไม่พบชื่อสายงานที่ตรงกับรายชื่อสายงาน`);else if(out.some(o=>o.email===email))bad.push(`บรรทัด ${i+1}: อีเมลซ้ำ`);else out.push({email,name:rest.join(' ').slice(0,120),line})});return{out,bad}}
+function roPreview(){const{out,bad}=parseRO($('#ro-text').value);const by=L().map(l=>[l,out.filter(o=>o.line===l).length]);$('#ro-pv').innerHTML=`<b>${out.length}</b> ท่าน · `+by.map(([l,n])=>`<span class="${n?'':'mut'}">${esc(l.replace('สายงาน',''))} ${n}</span>`).join(' · ')+(bad.length?`<ul class="iss" style="color:var(--red)">${bad.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:'')}
+$('#ro-text').addEventListener('input',()=>{roDirty=true;roPreview()});
+$('#ro-save').addEventListener('click',async()=>{const m=$('#ro-msg'),{out,bad}=parseRO($('#ro-text').value);if(bad.length)return flash(m,'แก้บรรทัดที่มีปัญหาก่อนบันทึก');try{await db.doc('private/roster').set({judges:out,at:new Date().toISOString()});RO=out;roDirty=false;flash(m,`บันทึกรายชื่อกรรมการ ${out.length} ท่านแล้ว คะแนนที่นำเข้าก่อนหน้านี้ให้นำเข้าใหม่อีกครั้งเพื่อตรวจกับรายชื่อ`,true);rAdmin()}catch(e){flash(m,errTxt(e))}});
+
+/* ---------- overview ---------- */
+const openO=new Set();
+function rOverview(){const scored=new Set(['OPA','LL'].flatMap(k=>rowsOf(k).map(r=>r.code)));
+ $('#o-kpi').innerHTML=`<div><b>${E.length}</b><span>องค์ความรู้ทั้งหมด</span></div><div><b>${E.filter(e=>e.cat==='OPA').length}</b><span>OPA</span></div><div><b>${E.filter(e=>e.cat==='LL').length}</b><span>Lesson Learned</span></div><div><b>${E.filter(e=>scored.has(e.code)).length}</b><span>มีคะแนนแล้ว</span></div><div><b>${RO.length||'–'}</b><span>กรรมการในรายชื่อ</span></div>`;
+ const cnt=a=>`<td class="n">${a.filter(e=>e.cat==='OPA').length}</td><td class="n">${a.filter(e=>e.cat==='LL').length}</td><td class="n"><b>${a.length}</b></td><td class="n">${a.filter(e=>scored.has(e.code)).length}</td>`;
+ $('#o-body').innerHTML=`<div class="scroll"><table><thead><tr><th>สายงาน / สังกัด / ฝ่าย</th><th class="n">OPA</th><th class="n">LL</th><th class="n">รวม</th><th class="n">มีคะแนน</th></tr></thead><tbody>${L().map((l,li)=>{const a=E.filter(e=>e.line===l),op=openO.has(l);let rows=`<tr><td><button type="button" class="btn g sm" data-o="${esc(l)}" aria-expanded="${op}">${op?'▾':'▸'} ${esc(l)}</button> <span class="small mut">กรรมการ ${RO.filter(x=>x.line===l).length}</span></td>${cnt(a)}</tr>`;
+  if(op){for(const s of SANGS(l)){const as=a.filter(e=>e.sang===s);rows+=`<tr><td style="padding-inline-start:2.2em"><b>${esc(s)}</b></td>${cnt(as)}</tr>`;for(const f of ORG[l][s]){const af=as.filter(e=>e.fai===f);rows+=`<tr${af.length?'':' class="mut"'}><td style="padding-inline-start:4em">${esc(f)}</td>${cnt(af)}</tr>`}}const nf=a.filter(e=>!e.fai);if(nf.length)rows+=`<tr><td style="padding-inline-start:2.2em;color:var(--red)">ไม่ระบุฝ่าย</td>${cnt(nf)}</tr>`}return rows}).join('')}<tr><td><b>รวมทุกสายงาน</b></td>${cnt(E)}</tr></tbody></table></div>`}
+$('#o-body').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const l=b.dataset.o;openO.has(l)?openO.delete(l):openO.add(l);rOverview()});
+
+/* ---------- admin ---------- */
+let aDirty=false,pubArm=0,delCode=null,delAt=0;
+let c8Dirty=false;
+function fillC8(){$('#c8-rows').innerHTML=L().map((l,i)=>{const x=C8(l);return`<div style="display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:12px" class="c8r"><b style="padding-top:10px">${esc(l)}</b><input data-c8n="${i}" maxlength="150" placeholder="ชื่อเกณฑ์ เช่น มีการนำไปใช้จริง" value="${esc(x?.n||'')}" aria-label="ชื่อเกณฑ์ข้อ 8 ของ${esc(l)}"><textarea data-c8b="${i}" style="min-height:72px" placeholder="แนวทางการให้คะแนน บรรทัดละ 1 ช่วง" aria-label="แนวทางการให้คะแนนข้อ 8 ของ${esc(l)}">${esc((x?.b||[]).join('\n'))}</textarea></div>`}).join('');c8Dirty=false}
+$('#c8-rows').addEventListener('input',()=>c8Dirty=true);
+$('#c8-save').addEventListener('click',async()=>{const m=$('#c8-msg'),c8={};L().forEach((l,i)=>{const n=$(`[data-c8n="${i}"]`).value.trim(),b=$(`[data-c8b="${i}"]`).value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8).map(s=>s.slice(0,200));if(n)c8[l]={n:n.slice(0,150),b}});
+ try{await saveCfg({c8});c8Dirty=false;flash(m,`บันทึกเกณฑ์ข้อ 8 แล้ว ${Object.keys(c8).length} สายงาน`,true);renderAll()}catch(e){flash(m,errTxt(e))}});
+function fillAdmin(){$('#a-title').value=C.title||'';$('#a-phase').value=C.phase||'open';$('#a-open').value=C.open||'';$('#a-dead').value=C.deadline||'';$('#a-jend').value=C.judgeEnd||'';$('#a-ann').value=C.announce||'';$('#a-fs').value=C.formSubmit||'';$('#a-fo').value=C.formOPA||'';$('#a-fl').value=C.formLL||'';$('#a-lines').value=L().join('\n');aDirty=false}
+function rAdmin(){$('#nav-admin').hidden=!admin;if(!admin)return;if(!aDirty)fillAdmin();if(!c8Dirty)fillC8();if(!roDirty){$('#ro-text').value=RO.map(x=>[x.email,x.name,x.line].join(', ')).join('\n');roPreview()}rOverview();
+ const rlv=$('#a-rline').value;$('#a-rline').innerHTML=lineOpts(rlv);const cat=$('#a-rcat').value,line=$('#a-rline').value,rows=rank(cat,line);
+ const sr=rowsOf(cat).filter(r=>E.find(e=>e.code===r.code)?.line===line),judges=new Map();for(const r of sr){const j=judges.get(r.j)||{k:r.j,n:r.jn,s:new Set()};j.s.add(r.code);judges.set(r.j,j)}for(const x of RO)if(x.line===line&&!judges.has(x.email))judges.set(x.email,{k:x.email,n:x.name||x.email,s:new Set()});
+ $('#a-kpi').innerHTML=`<div><b>${rows.length}</b><span>ผลงานในสายงานนี้</span></div><div><b>${judges.size}</b><span>กรรมการที่ส่งคะแนน</span></div><div><b>${rows.filter(r=>r.n).length}</b><span>ผลงานที่มีคะแนน</span></div>`;
+ $('#a-rank').innerHTML=rows.length?rows.map(r=>`<tr><td>${r.rank??'–'}</td><td class="nw">${esc(r.code)}</td><td>${esc(r.title)}${okUrl(r.e.url)?` <a class="small" href="${esc(r.e.url)}" target="_blank" rel="noopener">ลิงก์</a>`:''}</td><td>${esc(r.who)}${r.e.fai?`<div class="small mut">${esc(r.e.fai)}</div>`:''}</td><td class="n">${r.avg==null?'–':r.avg.toFixed(2)}</td><td class="n">${r.n}</td><td>${r.award?`<span class="pill gold">${esc(r.award.n)}</span>`:r.miss?`<span class="small mut">ไม่ถึง ${r.miss.min} คะแนน</span>`:''}</td><td><button type="button" class="btn dz sm" data-del="${esc(r.code)}">ลบ</button></td></tr>`).join(''):'<tr><td colspan="8" class="mut">ยังไม่มีผลงานในประเภทและสายงานนี้</td></tr>';
+ $('#a-jud').innerHTML=judges.size?[...judges.values()].sort((a,b)=>a.n.localeCompare(b.n,'th')).map(j=>{const notR=RO.length&&!RO.some(x=>x.email===j.k);const left=rows.filter(r=>!j.s.has(r.code)&&!(norm(r.e.name)===norm(j.n))).map(r=>r.code);return`<tr><td>${esc(j.n)}${notR?' <span class="small mut">(ไม่อยู่ในรายชื่อ)</span>':''}</td><td class="n">${j.s.size}/${rows.length}</td><td class="small">${left.length?esc(left.join(', ')):'<span style="color:var(--ok)">ครบแล้ว</span>'}</td></tr>`}).join(''):'<tr><td colspan="3" class="mut">ยังไม่มีคะแนนของสายงานนี้</td></tr>';
+ const lastI=['OPA','LL'].filter(k=>SC[k]).map(k=>`${CAT[k].n}: นำเข้าล่าสุด ${fdt(SC[k].at)} (${SC[k].rows.length} คะแนน)`);$('#i-sc-last').innerHTML=lastI.length?esc(lastI.join(' · ')):'';
+ $('#a-unpub').hidden=!R;$('#a-pub').textContent=R?'ประกาศผลใหม่ (ใช้คะแนนล่าสุด)':'ประกาศผลทุกสายงาน';$('#a-pubinfo').textContent=R?'ประกาศแล้วเมื่อ '+fdt(R.at):'ผลจะแสดงในหน้า "ผลการตัดสิน" หลังกดประกาศ'}
+$('#af').addEventListener('input',()=>aDirty=true);
+async function saveCfg(patch){const next={...C,...patch};delete next.judges;await db.doc('config/main').set(next);C=next}
+$('#af').addEventListener('submit',async ev=>{ev.preventDefault();const m=$('#a-msg');const lines=[...new Set($('#a-lines').value.split('\n').map(s=>s.trim()).filter(Boolean))];if(!lines.length)return flash(m,'ต้องมีสายงานอย่างน้อย 1 สายงาน');
+ const urls=['a-fs','a-fo','a-fl'].map(id=>$('#'+id).value.trim());if(urls.some(u=>u&&!okUrl(u)))return flash(m,'ลิงก์แบบฟอร์มต้องขึ้นต้นด้วย https://');
+ try{await saveCfg({title:$('#a-title').value.trim()||DEF.title,phase:$('#a-phase').value,open:$('#a-open').value,deadline:$('#a-dead').value,judgeEnd:$('#a-jend').value,announce:$('#a-ann').value,lines,formSubmit:urls[0],formOPA:urls[1],formLL:urls[2],sample:false});aDirty=false;flash(m,'บันทึกแล้ว',true);renderAll()}catch(e){flash(m,errTxt(e))}});
+['a-rcat','a-rline'].forEach(id=>$('#'+id).addEventListener('change',rAdmin));
+$('#a-copy').addEventListener('click',async()=>{const cat=$('#a-rcat').value,line=$('#a-rline').value;const t=['รหัส\tชื่อผลงาน\tผู้ส่ง\tฝ่าย\tลิงก์',...E.filter(e=>e.cat===cat&&e.line===line).sort((a,b)=>a.code.localeCompare(b.code,'en',{numeric:true})).map(e=>[e.code,e.title,who(e),e.fai||'',e.url].join('\t'))].join('\n');
+ try{await navigator.clipboard.writeText(t);flash($('#a-pmsg'),'คัดลอกรายการแล้ว วางใน Excel หรืออีเมลถึงกรรมการได้',true)}catch{flash($('#a-pmsg'),'คัดลอกไม่ได้ในเบราว์เซอร์นี้')}});
+$('#a-rank').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const code=b.dataset.del;if(delCode!==code||Date.now()-delAt>5000){delCode=code;delAt=Date.now();b.textContent='ยืนยันลบ?';return}
+ delCode=null;try{const out=E.filter(x=>x.code!==code);const n=Math.ceil(out.length/40);for(let i=0;i<n;i++)await db.doc('entries/p'+i).set({items:out.slice(i*40,i*40+40)});for(const d of ENTDOCS)if(+d.slice(1)>=n)await db.doc('entries/'+d).delete();flash($('#a-pmsg'),'ลบผลงาน '+code+' แล้ว',true)}catch(er){flash($('#a-pmsg'),errTxt(er))}});
+$('#a-pub').addEventListener('click',async()=>{const b=$('#a-pub'),m=$('#a-pmsg');if(Date.now()-pubArm>5000){pubArm=Date.now();b.textContent='กดอีกครั้งเพื่อยืนยันประกาศผล';return}pubArm=0;
+ const groups=[];for(const cat of Object.keys(CAT))for(const line of L()){const rows=rank(cat,line).filter(r=>r.award).map(r=>({rank:r.rank,code:r.code,title:r.title,who:r.who,avg:Math.round(r.avg*100)/100,award:r.award.n,prize:r.award.p}));groups.push({cat,line,rows})}
+ try{await db.doc('results/main').set({at:new Date().toISOString(),groups});await saveCfg({phase:'announced'});aDirty=false;flash(m,'ประกาศผลแล้ว',true);renderAll()}catch(e){flash(m,errTxt(e))}});
+$('#a-unpub').addEventListener('click',async()=>{try{await db.doc('results/main').delete();await saveCfg({phase:'judging'});aDirty=false;flash($('#a-pmsg'),'ยกเลิกการประกาศผลแล้ว',true);renderAll()}catch(e){flash($('#a-pmsg'),errTxt(e))}});
+
+/* ----- form question text ----- */
+let qk='sub';
+function qText(){if(qk==='sub'){const ls=L().filter(l=>ORG[l]);let sec=1;const S={};ls.forEach(l=>{S[l]=++sec;for(const s of SANGS(l))S[l+'|'+s]=++sec});const fin=++sec;
+ let o=`แบบฟอร์มส่งผลงานประกวด OPA และ Lesson Learned ปี 2570
+(ตั้งค่า: เฉพาะคนในองค์กร + บันทึกชื่อ)
+ใช้การแตกแขนง (Branching) ของ Microsoft Forms: เพิ่มส่วน (Section) ตามลำดับเลขด้านล่าง แล้วกำหนด "ไปที่ส่วน" ของแต่ละตัวเลือกตามที่ระบุ ผู้กรอกจะเห็นเฉพาะสังกัดและฝ่ายใต้สายงานของตนเอง
+
+ส่วนที่ 1 ข้อมูลเบื้องต้น
+  1. ประเภทผลงาน  [ตัวเลือก, บังคับ]
+     - OPA บทความแนวทางปฏิบัติที่เป็นเลิศ
+     - Lesson Learned บทเรียนที่ต้องทบทวนเพื่อการเรียนรู้
+  2. สายงาน  [ตัวเลือก, บังคับ, ใช้การแตกแขนง]
+${ls.map(l=>`     - ${l}  → ไปที่ส่วนที่ ${S[l]}`).join('\n')}
+`;
+ for(const l of ls){o+=`\nส่วนที่ ${S[l]} ${l}\n  สังกัด  [ตัวเลือก, บังคับ, ใช้การแตกแขนง]\n${SANGS(l).map(s=>`     - ${s}  → ไปที่ส่วนที่ ${S[l+'|'+s]}`).join('\n')}\n`;
+  for(const s of SANGS(l))o+=`\nส่วนที่ ${S[l+'|'+s]} ${s}\n  ฝ่าย / สำนักงานประปาสาขา  [ตัวเลือก, บังคับ]  (ตั้งค่าส่วนนี้: หลังจบส่วน → ไปที่ส่วนที่ ${fin})\n${ORG[l][s].map(f=>`     - ${f}`).join('\n')}\n`}
+ return o+`
+ส่วนที่ ${fin} รายละเอียดผลงาน
+  3. รูปแบบการส่ง  [ตัวเลือก, บังคับ]
+     - เดี่ยว
+     - ทีม
+  4. ชื่อ-นามสกุล ผู้ส่งผลงาน (หัวหน้าทีม)  [ข้อความ, บังคับ]
+  5. ตำแหน่ง / กอง  [ข้อความ, บังคับ]
+  6. ชื่อทีม (เฉพาะส่งแบบทีม)  [ข้อความ]
+  7. รายชื่อสมาชิกทีม บรรทัดละ 1 คน พร้อมหน่วยงาน (เฉพาะส่งแบบทีม)  [ข้อความยาว]
+  8. ชื่อผลงาน  [ข้อความ, บังคับ]
+  9. ลิงก์ผลงานใน KM Portal  [ข้อความ, บังคับ, ขึ้นต้นด้วย https://]
+  10. สรุปผลงานโดยย่อ  [ข้อความยาว]
+  11. ยืนยันว่าผลงานเผยแพร่ใน KM Portal แล้ว และยอมรับเงื่อนไขการประกวด  [ตัวเลือก, บังคับ]
+     - ยอมรับ
+
+หมายเหตุ: ทุกคำถาม "สังกัด" ใช้ชื่อเดียวกัน และทุกคำถาม "ฝ่าย / สำนักงานประปาสาขา" ใช้ชื่อเดียวกัน ระบบจะรวมคอลัมน์ให้เองตอนนำเข้า`}
+ const c=CAT[qk];return`แบบฟอร์มให้คะแนน ${c.n} ปี 2570
+(ตั้งค่า: เฉพาะคนในองค์กร + บันทึกชื่อ; 1 คำตอบต่อ 1 ผลงาน)
+
+1. ชื่อ-นามสกุล กรรมการ  [ข้อความ, บังคับ]
+2. สายงานที่พิจารณา  [ตัวเลือก, บังคับ]
+${L().map(l=>'   - '+l).join('\n')}
+3. รหัสผลงาน เช่น ${qk}-8-03  [ข้อความ, บังคับ]
+${c.c.map((x,i)=>`${i+4}. ข้อ ${i+1} ${x.k==='c8'?'คะแนนพิเศษตามเกณฑ์ที่สายงานกำหนด (ดูเกณฑ์ของสายงานในเว็บ หน้า "สำหรับกรรมการ")':x.n} (0–${x.m})  [ตัวเลข, บังคับ, ระหว่าง 0 ถึง ${x.m}]`).join('\n')}
+12. ความเห็นกรรมการ  [ข้อความยาว]`}
+function rQ(){$('#q-text').textContent=qText();document.querySelectorAll('[data-q]').forEach(b=>b.classList.toggle('g',b.dataset.q!==qk))}
+document.querySelector('#v-admin').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){qk=b.dataset.q;rQ()}});
+$('#q-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(qText());$('#q-copy').textContent='คัดลอกแล้ว'}catch{$('#q-copy').textContent='คัดลอกไม่ได้'}setTimeout(()=>$('#q-copy').textContent='คัดลอก',2000)});
+
+/* ---------- KM 2567-2569 ---------- */
+let K=null,kSel='',kY='2569';const YRS=['2567','2568','2569'];
+const AWL={'1':'อันดับ 1','2':'อันดับ 2','3':'อันดับ 3','ชมเชย':'ชมเชย'};
+fetch('km-history.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{K=Array.isArray(d)?d:[];rKM()}).catch(()=>{K=[];$('#k-lead').textContent='โหลดข้อมูลย้อนหลังไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง'});
+const winOnly=(y,l)=>{const a=K.filter(e=>e.y===y&&e.l===l);return a.length>0&&a.every(e=>e.a)};
+const NF='ขึ้นตรง/ไม่ระบุฝ่าย';
+function rKM(){if(!K)return;const c=$('#k-cat').value,C2=K.filter(e=>!c||e.c===c);
+ const tot=y=>C2.filter(e=>e.y===y);
+ $('#k-yrs').innerHTML=YRS.map((y,i)=>{const a=tot(y),p=i?tot(YRS[i-1]).length:null,d=p?a.length-p:null;return`<div class="yr"><h3>ปี ${y}</h3><div class="big">${a.length}</div><div class="ch" style="color:${d==null?'var(--mut)':d>=0?'var(--ok)':'var(--red)'}">${d==null?'ปีฐาน':(d>=0?'▲ +':'▼ ')+d+' จากปี '+YRS[i-1]}</div><div class="d">OPA ${a.filter(e=>e.c==='OPA').length} · LL ${a.filter(e=>e.c==='LL').length} · ได้รางวัล ${a.filter(e=>e.a).length} · ทีม ${a.length?Math.round(a.filter(e=>e.m).length/a.length*100):0}%</div></div>`}).join('');
+ const t7=tot('2567').length,t8=tot('2568').length,t9=tot('2569').length;
+ const rows=L().map(l=>({l,v:YRS.map(y=>C2.filter(e=>e.y===y&&e.l===l).length)})).sort((x,y)=>y.v[2]-x.v[2]||y.v[1]-x.v[1]);
+ const up=rows.filter(r=>r.v[2]>r.v[1]).map(r=>r.l.replace('สายงาน','')),dn=rows.filter(r=>r.v[2]<r.v[1]).map(r=>r.l.replace('สายงาน',''));
+ $('#k-lead').textContent=`จำนวนผลงานที่รายงานเพิ่มจาก ${t7} ผลงานในปี 2567 เป็น ${t8} ผลงานในปี 2568 แล้วลดลงเหลือ ${t9} ผลงานในปี 2569${up.length?' สายงานที่ส่งเพิ่มขึ้นในปี 2569 ได้แก่ '+up.join(', '):''}${dn.length?' ส่วนที่ลดลง ได้แก่ '+dn.join(', '):''} (ปี 2567 ไม่มีข้อมูลสายงานบริหาร และหลายสายงานรายงานเฉพาะผลงานที่ได้รางวัล)`;
+ const mx=Math.max(1,...rows.flatMap(r=>r.v));
+ $('#k-trend').innerHTML=rows.map(r=>`<div class="trow"><span class="nm" style="font-size:15px">${esc(r.l.replace('สายงาน',''))}</span><div class="ys">${YRS.map((y,i)=>{const w=winOnly(y,r.l);const none=y==='2567'&&r.v[i]===0&&!K.some(e=>e.y===y&&e.l===r.l);return`<div class="yb${w?' w':''}" data-tip="${esc(r.l)} ปี ${y}: ${none?'ไม่มีไฟล์รายงาน':r.v[i]+' ผลงาน'+(w?' (เฉพาะที่ได้รางวัล)':'')}"><span>${y}</span>${none?'<span class="small">ไม่มีข้อมูล</span>':`<i style="width:${r.v[i]/mx*100}%;background-color:var(--y${y.slice(2)})"></i>`}<b>${none?'–':r.v[i]}${w?'†':''}</b></div>`}).join('')}</div></div>`).join('');
+ $('#k-ttbl').innerHTML=rows.map(r=>{const d=r.v[2]-r.v[1];return`<tr><td>${esc(r.l)}</td>${r.v.map((v,i)=>`<td class="n">${YRS[i]==='2567'&&!K.some(e=>e.y==='2567'&&e.l===r.l)?'–':v}${winOnly(YRS[i],r.l)?'†':''}</td>`).join('')}<td class="n">${d>0?'+':''}${d}</td></tr>`}).join('')+`<tr><td><b>รวม</b></td><td class="n">${t7}</td><td class="n">${t8}</td><td class="n">${t9}</td><td class="n">${t9-t8>0?'+':''}${t9-t8}</td></tr>`;
+ // per-year view
+ $('#k-ytab').innerHTML=YRS.map(y=>`<button type="button" role="tab" class="btn sm ${y===kY?'':'g'}" aria-selected="${y===kY}" data-ky="${y}">${y}</button>`).join('');
+ const D=C2.filter(e=>e.y===kY);
+ const byL=L().map(l=>{const a=D.filter(e=>e.l===l);return{l,a,o:a.filter(e=>e.c==='OPA').length,ll:a.filter(e=>e.c==='LL').length,w:a.filter(e=>e.a).length,tm:a.filter(e=>e.m).length}}).sort((x,y)=>y.a.length-x.a.length);
+ const max=Math.max(1,...byL.map(x=>x.a.length));
+ const nO=D.filter(e=>e.c==='OPA').length,nL=D.filter(e=>e.c==='LL').length,nW=D.filter(e=>e.a).length,nT=D.filter(e=>e.m).length,nF=new Set(D.filter(e=>e.f).map(e=>e.l+e.s+e.f)).size;
+ $('#k-kpi').innerHTML=[[D.length,'ผลงานปี '+kY],[nO,'OPA'],[nL,'Lesson Learned'],[nW,'ได้รับรางวัล'],[D.length?Math.round(nT/D.length*100)+'%':'–','ส่งแบบทีม'],[nF,'ฝ่าย/สาขาที่ร่วมส่ง']].map(([v,t])=>`<div><b>${esc(v)}</b><span>${t}</span></div>`).join('');
+ $('#k-bars').innerHTML=byL.map(x=>`<button type="button" class="bar" data-kl="${esc(x.l)}" aria-pressed="${x.l===kSel}" data-tip="${esc(x.l)} ปี ${kY}: OPA ${x.o} · LL ${x.ll} · รวม ${x.a.length} · ได้รางวัล ${x.w}"><span class="nm">${esc(x.l.replace('สายงาน',''))}</span><span class="tr">${x.o?`<i style="width:${x.o/max*100}%;background:var(--opa)"></i>`:''}${x.ll?`<i style="width:${x.ll/max*100}%;background:var(--ll)"></i>`:''}</span><span class="tt">${x.a.length}${winOnly(kY,x.l)?'†':''}</span></button>`).join('');
+ $('#k-tbl').innerHTML=byL.map(x=>`<tr><td>${esc(x.l)}</td><td class="n">${x.o}</td><td class="n">${x.ll}</td><td class="n"><b>${x.a.length}</b></td><td class="n">${x.w}</td><td class="n">${x.tm}</td></tr>`).join('')+`<tr><td><b>รวม</b></td><td class="n">${nO}</td><td class="n">${nL}</td><td class="n"><b>${D.length}</b></td><td class="n">${nW}</td><td class="n">${nT}</td></tr>`;
+ const det=$('#k-det');if(!kSel){det.innerHTML='<div class="empty">เลือกสายงานจากกราฟด้านบน เพื่อดูว่าส่งจากฝ่ายใดบ้างและได้รางวัลอะไร</div>';return}
+ const a=D.filter(e=>e.l===kSel),hist=YRS.map(y=>C2.filter(e=>e.y===y&&e.l===kSel).length),cur=E.filter(e=>e.line===kSel&&(!c||e.cat===c)).length;
+ const fk=e=>e.f||NF;let rows2='';
+ for(const s of [...SANGS(kSel),'']){const as=a.filter(e=>e.s===s);if(!as.length)continue;rows2+=`<tr><td><b>${esc(s||'ไม่ระบุหน่วยงาน')}</b></td><td class="n">${as.filter(e=>e.c==='OPA').length}</td><td class="n">${as.filter(e=>e.c==='LL').length}</td><td class="n"><b>${as.length}</b></td><td class="n">${as.filter(e=>e.a).length}</td></tr>`;
+  if(!s)continue;const fs=[...new Set(as.map(fk))].sort((x,y)=>as.filter(e=>fk(e)===y).length-as.filter(e=>fk(e)===x).length);for(const f of fs){const af=as.filter(e=>fk(e)===f);rows2+=`<tr class="sub"><td>${esc(f)}</td><td class="n">${af.filter(e=>e.c==='OPA').length}</td><td class="n">${af.filter(e=>e.c==='LL').length}</td><td class="n">${af.length}</td><td class="n">${af.filter(e=>e.a).length}</td></tr>`}}
+ const ord={'1':0,'2':1,'3':2,'ชมเชย':3,'':4};const list=[...a].sort((x,y)=>(x.c>y.c?1:x.c<y.c?-1:0)||ord[x.a]-ord[y.a]);
+ det.innerHTML=`<h3 style="font-size:24px">${esc(kSel)} · ปี ${kY}</h3><div class="k9" style="margin:0 0 18px">${[[a.length,'ผลงานปี '+kY],[a.filter(e=>e.c==='OPA').length,'OPA'],[a.filter(e=>e.c==='LL').length,'Lesson Learned'],[a.filter(e=>e.a).length,'ได้รับรางวัล'],[hist.join(' / '),'ปี 2567 / 2568 / 2569'],[db?cur:'–','ส่งแล้วปี 2570']].map(([v,t])=>`<div><b style="font-size:${String(v).length>8?'22px':''}">${esc(v)}</b><span>${t}</span></div>`).join('')}</div>
+ ${a.length?`<div class="kg"><div class="panel"><h3>แยกตามสังกัดและฝ่าย</h3><div class="scroll"><table><thead><tr><th>สังกัด / ฝ่าย</th><th class="n">OPA</th><th class="n">LL</th><th class="n">รวม</th><th class="n">รางวัล</th></tr></thead><tbody>${rows2}</tbody></table></div></div>
+ <div class="panel"><h3>รายชื่อผลงาน</h3><div class="scroll"><table class="stack"><thead><tr><th>ประเภท</th><th>รางวัล</th><th>ชื่อผลงาน</th><th>ฝ่าย</th><th>รูปแบบ</th></tr></thead><tbody>${list.map(e=>`<tr><td class="nw">${esc(e.c)}</td><td>${e.a?`<span class="aw${e.a==='ชมเชย'?'':' g'}">${esc(AWL[e.a]||e.a)}</span>`:'<span class="small mut">ส่งประกวด</span>'}</td><td>${okUrl(e.u)?`<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a>`:esc(e.t)}</td><td class="small">${esc(e.f||e.s||'–')}</td><td class="small nw">${e.m?'ทีม':'เดี่ยว'}</td></tr>`).join('')}</tbody></table></div></div></div>`:'<div class="empty">ไม่มีข้อมูลของสายงานนี้ในปีที่เลือก</div>'}`}
+$('#k-cat').addEventListener('change',rKM);
+$('#k-ytab').addEventListener('click',e=>{const b=e.target.closest('[data-ky]');if(b){kY=b.dataset.ky;rKM()}});
+$('#k-bars').addEventListener('click',e=>{const b=e.target.closest('[data-kl]');if(!b)return;kSel=kSel===b.dataset.kl?'':b.dataset.kl;rKM();if(kSel)$('#k-det').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+{const tip=$('#kt');const show=(b,x,y)=>{tip.textContent=b.dataset.tip;tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x+14))+'px';tip.style.top=(y+16)+'px'};
+ for(const id of ['k-bars','k-trend']){const el=$('#'+id);
+  el.addEventListener('mousemove',e=>{const b=e.target.closest('[data-tip]');b?show(b,e.clientX,e.clientY):tip.hidden=true});
+  el.addEventListener('mouseleave',()=>tip.hidden=true);
+  el.addEventListener('focusin',e=>{const b=e.target.closest('[data-tip]');if(b){const r=b.getBoundingClientRect();show(b,r.left+r.width/2,r.bottom-10)}});el.addEventListener('focusout',()=>tip.hidden=true)}}
+
+/* ---------- boot ---------- */
+function renderAll(){rHome();rSub();rJudge();rEntries();rResults();rKM();rAdmin();rQ();route()}
+renderAll();
+const use=n=>{try{return window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch{return Promise.resolve(null)}};
+(async()=>{const t=setTimeout(()=>{if(!loaded)note('ยังเชื่อมต่อข้อมูลไม่ได้ ข้อมูลที่เห็นอาจยังไม่เป็นปัจจุบัน',true)},10000);
+ [db,U]=await Promise.all([use('db'),use('user')]);
+ if(!db){clearTimeout(t);loaded=true;note('ลงชื่อเข้าใช้ Claude เพื่อดูรายการผลงานและผลการตัดสิน',true);renderAll();return}
+ if(U){try{admin=!!(await U.isOwner())}catch{}}
+ const err=e=>{clearTimeout(t);loaded=true;note('โหลดข้อมูลบางส่วนไม่สำเร็จ ('+(e?.code||'error')+')',true);renderAll()};
+ db.doc('config/main').onSnapshot(s=>{C=s.exists?{...DEF,...s.data()}:{...DEF};if(!s.metadata.fromCache&&!loaded){loaded=true;clearTimeout(t);note('')}renderAll()},err);
+ db.collection('entries').onSnapshot(s=>{ENTDOCS=s.docs.map(d=>d.id);E=s.docs.flatMap(d=>Array.isArray(d.data()?.items)?d.data().items:[]).filter(e=>e&&e.code&&CAT[e.cat]);renderAll()},err);
+ db.doc('results/main').onSnapshot(s=>{R=s.exists?s.data():null;renderAll()},err);
+ if(admin)db.doc('private/roster').onSnapshot(s=>{RO=s.exists&&Array.isArray(s.data().judges)?s.data().judges:[];renderAll()},err);
+ if(admin)db.collection('scores').onSnapshot(s=>{SC={OPA:null,LL:null};for(const d of s.docs)if(CAT[d.id])SC[d.id]=d.data();renderAll()},err);
+})();
+}
+</script>
+</body></html>
